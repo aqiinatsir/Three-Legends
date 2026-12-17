@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Three Legend</title>
+  <meta name="description" content="Dashboard admin lokal Three Legend untuk mengelola katalog P2W di localStorage: tambah, edit, hapus, impor, dan ekspor JSON.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07080b">
+  <link rel="icon" type="image/webp" href="../assets/logo.png.webp">
+
+  <link rel="preload" href="../assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="admin-body" data-page="admin">
+  <a class="skip-link" href="#adminContent">Lewati ke konten dashboard</a>
+
+  <!-- ======================================================================
+       BOOT
+       ====================================================================== -->
+  <div class="admin-boot" id="adminBoot" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Memuat dashboard…</p>
+  </div>
+
+  <!-- ======================================================================
+       AUTH SCREEN
+       ====================================================================== -->
+  <div class="auth" id="authScreen" hidden>
+    <div class="auth__bg" aria-hidden="true">
+      <img class="auth__bg-img" src="../assets/images/hero.webp" alt="" width="1792" height="1024">
+      <span class="auth__bg-fade"></span>
+    </div>
+
+    <div class="auth__shell">
+      <aside class="auth__intro">
+        <a class="brand auth__brand" href="../index.html" aria-label="Three Legend — Beranda">
+          <span class="brand__mark">
+            <img src="../assets/logo.png.webp" alt="" width="384" height="384">
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">THREE LEGEND</span>
+            <span class="brand__tag">Eclipse Era</span>
+          </span>
+        </a>
+
+        <div class="auth__pitch">
+          <span class="eyebrow">Dashboard Admin</span>
+          <h2 class="auth__pitch-title">Kendali penuh atas <span class="text-gradient">katalog P2W</span> di browser ini.</h2>
+          <p class="auth__pitch-text">Tambah, ubah, dan hapus paket; atur harga, kategori, gambar, dan status tayang. Semua data disimpan di localStorage browser ini.</p>
+        </div>
+
+        <ul class="auth__facts">
+          <li>
+            <span class="icon icon-tile" data-icon="box" aria-hidden="true"></span>
+            <div>
+              <strong>CRUD produk lengkap</strong>
+              <span>Form tervalidasi, pratinjau langsung, dan konfirmasi sebelum menghapus.</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon icon-tile" data-icon="database" aria-hidden="true"></span>
+            <div>
+              <strong>Ekspor &amp; impor JSON</strong>
+              <span>Cadangkan katalog dan pindahkan ke browser lain secara manual.</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon icon-tile" data-icon="shield" aria-hidden="true"></span>
+            <div>
+              <strong>Penghalang antarmuka</strong>
+              <span>Bukan keamanan sungguhan: semuanya berjalan di browser tanpa server.</span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="auth__back">
+          <a class="footer__link" href="../index.html">
+            <span class="icon" data-icon="arrow-right" aria-hidden="true" style="transform: rotate(180deg)"></span>
+            Kembali ke situs
+          </a>
+        </p>
+      </aside>
+
+      <div class="auth__panel">
+        <div class="auth__card" id="authCard">
+          <div class="form-alert form-alert--danger" id="authStorageAlert" role="alert" hidden></div>
+          <div class="form-alert form-alert--warning" id="authNotice" role="alert" hidden></div>
+
+          <span class="auth__badge" aria-hidden="true">
+            <span class="icon" data-icon="lock"></span>
+          </span>
+
+          <!-- First-run setup -->
+          <form class="auth-form" id="setupForm" novalidate hidden>
+            <h1 class="auth__title" id="setupTitle">Buat Passphrase Admin</h1>
+            <p class="auth__desc">Belum ada passphrase di browser ini. Buat satu untuk membuka dashboard. Passphrase hanya disimpan sebagai hash di localStorage browser ini.</p>
+
+            <div class="field" data-field="setupPass">
+              <label class="field__label" for="setupPass">Passphrase baru</label>
+              <div class="input-affix">
+                <input class="input" id="setupPass" type="password" maxlength="128" autocomplete="new-password" placeholder="Minimal 8 karakter" aria-describedby="setupPassError">
+                <button class="input-affix__btn" type="button" data-toggle-password="setupPass" aria-label="Tampilkan passphrase">
+                  <span class="icon" data-icon="eye" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="field__error" id="setupPassError" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="setupConfirm">
+              <label class="field__label" for="setupConfirm">Ulangi passphrase</label>
+              <div class="input-affix">
+                <input class="input" id="setupConfirm" type="password" maxlength="128" autocomplete="new-password" placeholder="Ketik ulang passphrase" aria-describedby="setupConfirmError">
+                <button class="input-affix__btn" type="button" data-toggle-password="setupConfirm" aria-label="Tampilkan ulangi passphrase">
+                  <span class="icon" data-icon="eye" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="field__error" id="setupConfirmError" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="setupHint">
+              <label class="field__label" for="setupHint">Petunjuk <span class="field__optional">opsional</span></label>
+              <input class="input" id="setupHint" type="text" maxlength="80" autocomplete="off" placeholder="Pengingat singkat, jangan tulis passphrase-nya">
+              <p class="field__hint">Petunjuk disimpan sebagai teks biasa di browser ini dan ditampilkan di halaman masuk.</p>
+            </div>
+
+            <p class="field__error auth-form__error" id="setupError" role="alert"></p>
+
+            <button class="btn btn--primary btn--block" id="setupSubmit" type="submit">
+              <span class="icon" data-icon="shield" aria-hidden="true"></span>
+              <span>Simpan &amp; Masuk</span>
+            </button>
+
+            <p class="auth__disclaimer">
+              <span class="icon" data-icon="info" aria-hidden="true"></span>
+              <span>Halaman login ini hanya penghalang antarmuka, bukan keamanan sungguhan. Tidak ada backend yang memverifikasi identitas.</span>
+            </p>
+          </form>
+
+          <!-- Returning login -->
+          <form class="auth-form" id="loginForm" novalidate hidden>
+            <h1 class="auth__title">Masuk ke Dashboard</h1>
+            <p class="auth__desc">Dashboard admin dikelola sepenuhnya di browser ini. Masukkan passphrase yang kamu buat sebelumnya.</p>
+
+            <p class="auth__hint-note" id="loginHint" hidden></p>
+
+            <div class="field" data-field="loginPass">
+              <label class="field__label" for="loginPass">Passphrase admin</label>
+              <div class="input-affix">
+                <input class="input" id="loginPass" type="password" maxlength="128" autocomplete="current-password" placeholder="Masukkan passphrase" aria-describedby="loginPassError">
+                <button class="input-affix__btn" type="button" data-toggle-password="loginPass" aria-label="Tampilkan passphrase">
+                  <span class="icon" data-icon="eye" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="field__error" id="loginPassError" role="alert"></p>
+            </div>
+
+            <button class="btn btn--primary btn--block" id="loginSubmit" type="submit">
+              <span class="icon" data-icon="key" aria-hidden="true"></span>
+              <span>Masuk</span>
+            </button>
+
+            <div class="auth__forgot">
+              <button class="link-btn" id="forgotBtn" type="button">Lupa passphrase? Reset kunci lokal</button>
+            </div>
+
+            <p class="auth__disclaimer">
+              <span class="icon" data-icon="info" aria-hidden="true"></span>
+              <span>Halaman login ini hanya penghalang antarmuka, bukan keamanan sungguhan. Tidak ada backend yang memverifikasi identitas.</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ADMIN APP
+       ====================================================================== -->
+  <div class="admin" id="adminApp" hidden>
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigasi dashboard">
+      <div class="admin-sidebar__head">
+        <a class="brand admin-brand" href="../index.html" aria-label="Three Legend — Beranda">
+          <span class="brand__mark">
+            <img src="../assets/logo.png.webp" alt="" width="384" height="384">
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">THREE LEGEND</span>
+            <span class="brand__tag">Admin Dashboard</span>
+          </span>
+        </a>
+        <button class="admin-sidebar__close" id="sidebarClose" type="button" aria-label="Tutup navigasi">
+          <span class="icon" data-icon="close" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu dashboard">
+        <p class="admin-nav__label">Menu</p>
+        <button class="admin-nav__item is-active" type="button" data-panel-target="products" aria-current="page">
+          <span class="icon" data-icon="box" aria-hidden="true"></span>
+          <span class="admin-nav__text">Produk P2W</span>
+          <span class="admin-nav__count" id="navProductCount">0</span>
+        </button>
+        <button class="admin-nav__item" type="button" data-panel-target="transfer">
+          <span class="icon" data-icon="database" aria-hidden="true"></span>
+          <span class="admin-nav__text">Impor &amp; Ekspor</span>
+        </button>
+        <button class="admin-nav__item" type="button" data-panel-target="guide">
+          <span class="icon" data-icon="book" aria-hidden="true"></span>
+          <span class="admin-nav__text">Panduan &amp; Info</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar__note">
+        <span class="icon" data-icon="info" aria-hidden="true"></span>
+        <p>Data hanya tersimpan di browser ini. Tidak ada sinkronisasi otomatis ke pengunjung lain.</p>
+      </div>
+
+      <div class="admin-sidebar__foot">
+        <a class="admin-sidebar__link" href="../index.html" target="_blank" rel="noopener">
+          <span class="icon" data-icon="external" aria-hidden="true"></span>
+          <span>Lihat situs</span>
+        </a>
+        <a class="admin-sidebar__link" href="../p2w.html" target="_blank" rel="noopener">
+          <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span>
+          <span>Lihat katalog publik</span>
+        </a>
+        <button class="admin-sidebar__link admin-sidebar__link--danger" id="logoutBtn" type="button" data-action="logout">
+          <span class="icon" data-icon="logout" aria-hidden="true"></span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="admin-backdrop" id="sidebarBackdrop" type="button" aria-label="Tutup navigasi" tabindex="-1" hidden></button>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="admin-menu-btn" id="sidebarToggle" type="button" aria-label="Buka navigasi dashboard" aria-controls="adminSidebar" aria-expanded="false">
+          <span class="icon" data-icon="menu" aria-hidden="true"></span>
+        </button>
+        <div class="admin-topbar__title">
+          <p class="eyebrow" id="panelEyebrow">Katalog P2W</p>
+          <h1 class="admin-topbar__heading" id="panelHeading">Kelola Produk</h1>
+        </div>
+        <div class="admin-topbar__actions">
+          <span class="admin-local-pill" title="Semua data tersimpan di localStorage browser ini">
+            <span class="icon" data-icon="database" aria-hidden="true"></span>
+            <span>Penyimpanan lokal</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="admin-content" id="adminContent" tabindex="-1">
+        <div class="alert-stack" id="storageAlert" aria-live="polite"></div>
+
+        <!-- ============================ PRODUCTS PANEL ============================ -->
+        <section class="admin-panel" data-panel="products" aria-labelledby="productsPanelTitle">
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-title" id="productsPanelTitle">Daftar Produk P2W</h2>
+              <p class="panel-desc">Kelola paket yang tampil di katalog publik pada browser ini. Perubahan baru tersimpan di localStorage setelah kamu menekan simpan.</p>
+            </div>
+            <div class="panel-intro__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-action="export">
+                <span class="icon" data-icon="download" aria-hidden="true"></span>
+                <span>Ekspor JSON</span>
+              </button>
+              <button class="btn btn--primary btn--sm" id="addProductBtn" type="button" data-action="add-product">
+                <span class="icon" data-icon="plus" aria-hidden="true"></span>
+                <span>Tambah Produk</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-grid" aria-label="Ringkasan produk">
+            <article class="stat-card">
+              <span class="stat-card__label">Total produk</span>
+              <strong class="stat-card__value" id="statTotal">0</strong>
+              <span class="stat-card__hint">Semua status</span>
+            </article>
+            <article class="stat-card stat-card--success">
+              <span class="stat-card__label">Tersedia</span>
+              <strong class="stat-card__value" id="statActive">0</strong>
+              <span class="stat-card__hint">Tayang &amp; bisa dipesan</span>
+            </article>
+            <article class="stat-card stat-card--warning">
+              <span class="stat-card__label">Langka</span>
+              <strong class="stat-card__value" id="statLimited">0</strong>
+              <span class="stat-card__hint">Tayang &amp; bisa dipesan</span>
+            </article>
+            <article class="stat-card stat-card--danger">
+              <span class="stat-card__label">Habis</span>
+              <strong class="stat-card__value" id="statSoldout">0</strong>
+              <span class="stat-card__hint">Tayang, tidak bisa dipesan</span>
+            </article>
+            <article class="stat-card stat-card--muted">
+              <span class="stat-card__label">Draft</span>
+              <strong class="stat-card__value" id="statDraft">0</strong>
+              <span class="stat-card__hint">Disembunyikan dari publik</span>
+            </article>
+          </div>
+
+          <div class="admin-toolbar" role="search" aria-label="Cari dan filter produk">
+            <div class="admin-search">
+              <span class="icon" data-icon="search" aria-hidden="true"></span>
+              <label class="sr-only" for="adminSearch">Cari produk</label>
+              <input class="input admin-search__input" id="adminSearch" type="search" placeholder="Cari nama, kategori, atau kode produk…" maxlength="80" autocomplete="off">
+            </div>
+            <div class="admin-select-wrap">
+              <label class="sr-only" for="adminStatusFilter">Filter status produk</label>
+              <select class="input admin-select" id="adminStatusFilter">
+                <option value="">Semua status</option>
+                <option value="active">Tersedia</option>
+                <option value="limited">Langka</option>
+                <option value="soldout">Habis</option>
+                <option value="draft">Draft</option>
+              </select>
+              <span class="icon" data-icon="chevron-down" aria-hidden="true"></span>
+            </div>
+            <div class="admin-select-wrap">
+              <label class="sr-only" for="adminCategoryFilter">Filter kategori produk</label>
+              <select class="input admin-select" id="adminCategoryFilter">
+                <option value="">Semua kategori</option>
+              </select>
+              <span class="icon" data-icon="chevron-down" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="admin-table" aria-label="Daftar produk P2W">
+                <thead>
+                  <tr>
+                    <th scope="col">Produk</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Harga</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Diperbarui</th>
+                    <th scope="col" class="admin-table__head-actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductRows"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty" id="adminEmpty" hidden></div>
+          </div>
+        </section>
+
+        <!-- ============================ TRANSFER PANEL ============================ -->
+        <section class="admin-panel" data-panel="transfer" aria-labelledby="transferPanelTitle" hidden>
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-title" id="transferPanelTitle">Impor &amp; Ekspor Data</h2>
+              <p class="panel-desc">Pindahkan katalog antar-browser secara manual lewat file JSON. Tidak ada data yang dikirim ke server — semuanya diproses di browser ini.</p>
+            </div>
+          </div>
+
+          <div class="transfer-grid">
+            <article class="transfer-card">
+              <div class="transfer-card__head">
+                <span class="transfer-card__icon">
+                  <span class="icon" data-icon="download" aria-hidden="true"></span>
+                </span>
+                <div>
+                  <h3 class="transfer-card__title">Ekspor Data</h3>
+                  <p class="transfer-card__sub">Unduh seluruh produk sebagai cadangan atau untuk dipindahkan.</p>
+                </div>
+              </div>
+              <ul class="transfer-list">
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Format JSON dengan metadata aplikasi dan versi.</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Mencakup semua status, termasuk draft.</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Gambar unggahan (base64) ikut tersimpan di dalam file.</li>
+              </ul>
+              <div class="transfer-card__summary">
+                <span>Akan mengekspor</span>
+                <strong id="exportCount">0 produk</strong>
+              </div>
+              <div class="transfer-card__actions">
+                <button class="btn btn--primary" type="button" data-action="export">
+                  <span class="icon" data-icon="download" aria-hidden="true"></span>
+                  <span>Unduh File JSON</span>
+                </button>
+                <button class="btn btn--ghost" type="button" data-action="copy-json">
+                  <span class="icon" data-icon="copy" aria-hidden="true"></span>
+                  <span>Salin JSON</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="transfer-card">
+              <div class="transfer-card__head">
+                <span class="transfer-card__icon transfer-card__icon--teal">
+                  <span class="icon" data-icon="upload" aria-hidden="true"></span>
+                </span>
+                <div>
+                  <h3 class="transfer-card__title">Impor Data</h3>
+                  <p class="transfer-card__sub">Pulihkan cadangan atau gabungkan produk dari file JSON.</p>
+                </div>
+              </div>
+              <ul class="transfer-list">
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Menerima file hasil ekspor Three Legend atau array produk.</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Validasi penuh sebelum data disimpan.</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Mode gabung (merge) atau ganti semua (replace).</li>
+              </ul>
+
+              <input class="sr-only" id="importFile" type="file" accept=".json,application/json">
+
+              <div class="transfer-card__actions">
+                <button class="btn btn--primary" id="importPickBtn" type="button" data-action="pick-import">
+                  <span class="icon" data-icon="upload" aria-hidden="true"></span>
+                  <span>Pilih File JSON</span>
+                </button>
+                <span class="transfer-card__hint">Maks. 5 MB · dibaca lokal</span>
+              </div>
+
+              <div class="form-alert form-alert--danger" id="importError" role="alert" hidden></div>
+
+              <div class="import-summary" id="importSummary" hidden>
+                <div class="import-summary__head">
+                  <span class="icon" data-icon="info" aria-hidden="true"></span>
+                  <div>
+                    <strong id="importFileName">nama-file.json</strong>
+                    <span id="importFileMeta">0 produk</span>
+                  </div>
+                </div>
+                <dl class="import-summary__stats">
+                  <div><dt>Produk di file</dt><dd id="importTotal">0</dd></div>
+                  <div><dt>Baru</dt><dd id="importNew">0</dd></div>
+                  <div><dt>Akan diperbarui</dt><dd id="importUpdate">0</dd></div>
+                  <div><dt>Tidak berubah</dt><dd id="importSame">0</dd></div>
+                </dl>
+                <fieldset class="import-modes">
+                  <legend>Mode impor</legend>
+                  <label class="import-mode">
+                    <input type="radio" name="importMode" value="merge" checked>
+                    <span>
+                      <strong>Gabungkan (merge)</strong>
+                      <em>Produk yang ada dipertahankan; produk dengan ID sama diperbarui, ID baru ditambahkan.</em>
+                    </span>
+                  </label>
+                  <label class="import-mode">
+                    <input type="radio" name="importMode" value="replace">
+                    <span>
+                      <strong>Ganti semua (replace)</strong>
+                      <em>Katalog saat ini diganti sepenuhnya dengan isi file.</em>
+                    </span>
+                  </label>
+                </fieldset>
+                <p class="import-summary__effect" id="importEffect"></p>
+                <div class="import-summary__actions">
+                  <button class="btn btn--primary" id="applyImportBtn" type="button" data-action="apply-import">
+                    <span class="icon" data-icon="check" aria-hidden="true"></span>
+                    <span>Terapkan Impor</span>
+                  </button>
+                  <button class="btn btn--ghost" type="button" data-action="cancel-import">Batalkan</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="transfer-card transfer-card--wide">
+            <div class="transfer-card__head">
+              <span class="transfer-card__icon transfer-card__icon--violet">
+                <span class="icon" data-icon="database" aria-hidden="true"></span>
+              </span>
+              <div>
+                <h3 class="transfer-card__title">Penyimpanan Lokal</h3>
+                <p class="transfer-card__sub">Perkiraan pemakaian localStorage oleh katalog di browser ini.</p>
+              </div>
+            </div>
+
+            <div class="storage-meter">
+              <div class="storage-meter__row">
+                <span>Kapasitas terpakai</span>
+                <strong id="storageText">0 KB dari 5 MB</strong>
+              </div>
+              <div class="storage-bar" id="storageBarWrap" role="progressbar" aria-label="Pemakaian penyimpanan katalog" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="storage-bar__fill" id="storageFill"></span>
+              </div>
+              <p class="storage-meter__note" id="storageNote">Perkiraan kasar 5 MB per origin; kapasitas sebenarnya berbeda di tiap browser.</p>
+            </div>
+
+            <div class="transfer-card__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-action="reload-storage">
+                <span class="icon" data-icon="refresh" aria-hidden="true"></span>
+                <span>Muat Ulang dari localStorage</span>
+              </button>
+              <button class="btn btn--danger btn--sm" id="resetDefaultsBtn" type="button" data-action="reset-defaults">
+                <span class="icon" data-icon="refresh" aria-hidden="true"></span>
+                <span>Pulihkan Katalog Bawaan</span>
+              </button>
+            </div>
+
+            <div class="backup-list" id="backupWrap" hidden>
+              <h4 class="backup-list__title">Cadangan data rusak</h4>
+              <p class="backup-list__desc">Saat data localStorage tidak bisa dibaca, salinan mentahnya disimpan dengan kunci berikut.</p>
+              <ul class="backup-list__items" id="backupList"></ul>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================ GUIDE PANEL ============================ -->
+        <section class="admin-panel" data-panel="guide" aria-labelledby="guidePanelTitle" hidden>
+          <div class="panel-intro">
+            <div>
+              <h2 class="panel-title" id="guidePanelTitle">Panduan &amp; Info</h2>
+              <p class="panel-desc">Cara kerja dashboard, batas penyimpanan, dan hal penting tentang sinkronisasi data.</p>
+            </div>
+          </div>
+
+          <div class="guide-grid">
+            <article class="guide-card guide-card--highlight">
+              <span class="guide-card__icon"><span class="icon" data-icon="info" aria-hidden="true"></span></span>
+              <h3 class="guide-card__title">Data ini lokal untuk browser ini</h3>
+              <p>Produk disimpan di <strong>localStorage</strong> memakai kunci <code>tl_products_v1</code>. Perubahan di dashboard hanya terlihat di browser dan perangkat yang sama — pengunjung lain tidak menerima perubahan secara otomatis karena situs ini tidak memiliki backend.</p>
+              <p>Untuk memakai katalog yang sama di browser lain, ekspor file JSON lalu impor di browser tujuan. Untuk mengubah katalog bawaan yang dilihat pengunjung baru, sunting <code>DEFAULT_PRODUCTS</code> di <code>js/store.js</code> sebelum situs di-deploy.</p>
+            </article>
+
+            <article class="guide-card">
+              <span class="guide-card__icon"><span class="icon" data-icon="layers" aria-hidden="true"></span></span>
+              <h3 class="guide-card__title">Arti status produk</h3>
+              <ul class="guide-list">
+                <li><span class="badge badge--success">Tersedia</span><span>Tampil di katalog publik dan bisa dipesan.</span></li>
+                <li><span class="badge badge--warning">Langka</span><span>Tampil dengan label Langka dan tetap bisa dipesan.</span></li>
+                <li><span class="badge badge--danger">Habis</span><span>Tetap tampil, tetapi tombol pesan dinonaktifkan.</span></li>
+                <li><span class="badge badge--muted">Draft</span><span>Disembunyikan dari katalog publik; hanya terlihat di dashboard.</span></li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <span class="guide-card__icon"><span class="icon" data-icon="image" aria-hidden="true"></span></span>
+              <h3 class="guide-card__title">Gambar &amp; batas ukuran</h3>
+              <ul class="guide-list guide-list--stack">
+                <li><strong>URL:</strong> tempel tautan http/https, maksimal 2.048 karakter. Paling ringan untuk localStorage.</li>
+                <li><strong>Unggah:</strong> PNG, JPG, WebP, atau GIF maksimal 2 MB. Gambar otomatis diperkecil (sisi terpanjang 800 px) dan dikompres ke WebP sebelum disimpan sebagai base64 (maks. ± 520.000 karakter).</li>
+                <li><strong>Kapasitas:</strong> localStorage umumnya ± 5 MB per origin. Jika penuh, gunakan URL gambar, perkecil gambar, atau hapus produk/cadangan.</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <span class="guide-card__icon"><span class="icon" data-icon="key" aria-hidden="true"></span></span>
+              <h3 class="guide-card__title">Tentang halaman login</h3>
+              <p>Passphrase admin disimpan sebagai hash (dengan salt) di localStorage browser ini dan tidak ditulis di source code. Namun ini <strong>bukan keamanan sungguhan</strong>: tidak ada server yang memverifikasi, dan siapa pun yang memegang browser ini bisa membaca atau mereset localStorage.</p>
+              <p>Gunakan halaman ini sebagai penghalang agar dashboard tidak terbuka sembarangan, bukan untuk melindungi data rahasia. Jangan memakai passphrase penting yang juga kamu pakai di layanan lain.</p>
+            </article>
+
+            <article class="guide-card guide-card--highlight">
+              <span class="guide-card__icon"><span class="icon" data-icon="alert" aria-hidden="true"></span></span>
+              <h3 class="guide-card__title">Jika data localStorage rusak</h3>
+              <p>Saat dashboard atau katalog membuka data yang tidak bisa di-parse atau tidak lolos validasi, salinan mentahnya dicadangkan otomatis ke kunci <code>tl_products_v1_backup_&lt;waktu&gt;</code>, lalu katalog dikembalikan ke produk bawaan.</p>
+              <p>Cadangan bisa dilihat dan dihapus di panel <button class="link-btn" type="button" data-panel-target="transfer">Impor &amp; Ekspor</button>. Setelah memulihkan, impor kembali file JSON terakhir yang kamu miliki bila perlu.</p>
+            </article>
+
+            <article class="guide-card">
+              <span class="guide-card__icon"><span class="icon" data-icon="zap" aria-hidden="true"></span></span>
+              <h3 class="guide-card__title">Alur kerja singkat</h3>
+              <ol class="guide-steps">
+                <li><strong>Tambah produk</strong> lewat tombol Tambah Produk, isi form, dan periksa pratinjau langsung.</li>
+                <li><strong>Simpan</strong> — produk langsung tercatat di localStorage browser ini.</li>
+                <li><strong>Ekspor JSON</strong> secara berkala sebagai cadangan atau untuk pindah browser.</li>
+                <li><strong>Verifikasi</strong> tampilan publik lewat tautan “Lihat katalog publik” di sidebar.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PRODUCT FORM DIALOG
+       ====================================================================== -->
+  <dialog class="admin-dialog admin-dialog--wide" id="productDialog" aria-labelledby="productDialogTitle">
+    <form class="product-form" id="productForm" novalidate>
+      <header class="dialog__head">
+        <div>
+          <p class="eyebrow" id="productDialogEyebrow">Produk Baru</p>
+          <h2 class="dialog__title" id="productDialogTitle">Tambah Produk</h2>
+        </div>
+        <button class="dialog__close" type="button" data-dialog-close aria-label="Tutup form produk">
+          <span class="icon" data-icon="close" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <div class="dialog__body">
+        <div class="form-alert form-alert--danger" id="productFormAlert" role="alert" hidden></div>
+
+        <div class="product-form__grid">
+          <div class="product-form__fields">
+            <div class="field" data-field="name">
+              <div class="field__head">
+                <label class="field__label" for="pfName">Nama Produk</label>
+                <span class="field__count" id="pfNameCount">0/64</span>
+              </div>
+              <input class="input" id="pfName" type="text" maxlength="64" autocomplete="off" placeholder="Contoh: Blade Ascendant" aria-describedby="pfNameHint pfNameError">
+              <p class="field__hint" id="pfNameHint">3–64 karakter. Nama tampil sebagai judul kartu di katalog.</p>
+              <p class="field__error" id="pfNameError" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+              <div class="field" data-field="category">
+                <div class="field__head">
+                  <label class="field__label" for="pfCategory">Kategori</label>
+                  <span class="field__count" id="pfCategoryCount">0/30</span>
+                </div>
+                <input class="input" id="pfCategory" type="text" maxlength="30" list="categoryOptions" autocomplete="off" placeholder="Senjata, Bundle, Sihir…" aria-describedby="pfCategoryError">
+                <datalist id="categoryOptions"></datalist>
+                <p class="field__error" id="pfCategoryError" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="price">
+                <label class="field__label" for="pfPrice">Harga (Rupiah)</label>
+                <div class="input-affix input-affix--prefix">
+                  <span class="input-affix__prefix" aria-hidden="true">Rp</span>
+                  <input class="input" id="pfPrice" type="text" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="49000" aria-describedby="pfPriceHint pfPriceError">
+                </div>
+                <p class="field__hint" id="pfPriceHint">Angka bulat tanpa titik. Isi 0 untuk Gratis.</p>
+                <p class="field__error" id="pfPriceError" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="status">
+              <label class="field__label" for="pfStatus">Status Tayang</label>
+              <div class="select-affix">
+                <select class="input" id="pfStatus" aria-describedby="pfStatusHint"></select>
+                <span class="icon" data-icon="chevron-down" aria-hidden="true"></span>
+              </div>
+              <p class="field__hint" id="pfStatusHint">Tayang di katalog publik dan dapat dipesan.</p>
+            </div>
+
+            <div class="field" data-field="description">
+              <div class="field__head">
+                <label class="field__label" for="pfDescription">Deskripsi</label>
+                <span class="field__count" id="pfDescriptionCount">0/400</span>
+              </div>
+              <textarea class="input input--textarea" id="pfDescription" rows="5" maxlength="400" placeholder="Ceritakan isi paket dan manfaatnya untuk pemain…" aria-describedby="pfDescriptionError"></textarea>
+              <p class="field__error" id="pfDescriptionError" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="image">
+              <div class="field__head">
+                <span class="field__label" id="imageGroupLabel">Gambar Produk</span>
+                <span class="field__optional">opsional</span>
+              </div>
+
+              <div class="image-source">
+                <div class="image-tabs" role="group" aria-labelledby="imageGroupLabel">
+                  <button class="image-tab is-active" type="button" data-img-tab="url" aria-pressed="true" aria-controls="imgPanelUrl">
+                    <span class="icon" data-icon="globe" aria-hidden="true"></span>
+                    <span>URL Gambar</span>
+                  </button>
+                  <button class="image-tab" type="button" data-img-tab="upload" aria-pressed="false" aria-controls="imgPanelUpload">
+                    <span class="icon" data-icon="upload" aria-hidden="true"></span>
+                    <span>Unggah File</span>
+                  </button>
+                </div>
+
+                <div class="image-panel" id="imgPanelUrl">
+                  <label class="sr-only" for="pfImageUrl">URL gambar produk</label>
+                  <input class="input" id="pfImageUrl" type="url" inputmode="url" maxlength="2048" autocomplete="off" placeholder="https://contoh.com/gambar.webp" aria-describedby="pfImageUrlHint pfImageError">
+                  <p class="field__hint" id="pfImageUrlHint">Tautan http/https ke gambar publik (maks. 2.048 karakter). Paling ringan untuk localStorage.</p>
+                </div>
+
+                <div class="image-panel" id="imgPanelUpload" hidden>
+                  <input class="sr-only" id="pfImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                  <button class="upload-zone" id="uploadZone" type="button" data-action="pick-image">
+                    <span class="upload-zone__icon"><span class="icon" data-icon="upload" aria-hidden="true"></span></span>
+                    <span class="upload-zone__text">
+                      <strong id="uploadZoneTitle">Pilih gambar dari perangkat</strong>
+                      <span id="uploadZoneSub">PNG, JPG, WebP, atau GIF · maks. 2 MB</span>
+                    </span>
+                  </button>
+                  <p class="field__hint">Gambar otomatis diperkecil ke sisi terpanjang 800 px dan dikompres ke WebP sebelum disimpan di localStorage.</p>
+
+                  <div class="upload-result" id="uploadResult" hidden>
+                    <img class="upload-result__thumb" id="uploadThumb" src="../assets/images/product-placeholder.svg" alt="" width="56" height="56">
+                    <div class="upload-result__text">
+                      <strong id="uploadName">Gambar unggahan</strong>
+                      <span id="uploadInfo"></span>
+                    </div>
+                    <button class="icon-btn icon-btn--danger" type="button" data-action="remove-upload" aria-label="Hapus gambar unggahan" title="Hapus gambar unggahan">
+                      <span class="icon" data-icon="trash" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="image-current" id="imageCurrent" hidden>
+                <span class="image-current__label">Gambar aktif:</span>
+                <span class="badge badge--plain badge--muted" id="imageCurrentBadge">Tanpa gambar</span>
+                <button class="link-btn link-btn--danger" type="button" data-action="clear-image">Hapus gambar</button>
+              </div>
+              <p class="field__error" id="pfImageError" role="alert"></p>
+            </div>
+          </div>
+
+          <aside class="product-form__preview" aria-label="Pratinjau produk">
+            <div class="preview-stage__head">
+              <span class="field__label">Pratinjau Langsung</span>
+              <span class="preview-stage__badge" id="pvVisibility">Tayang di katalog</span>
+            </div>
+
+            <div class="pv-card" id="pvCard">
+              <div class="pv-card__media">
+                <img id="pvImage" src="../assets/images/product-placeholder.svg" alt="Pratinjau gambar produk" width="400" height="400">
+                <span class="pv-card__shade" aria-hidden="true"></span>
+                <span class="badge badge--success pv-card__status" id="pvStatus">Tersedia</span>
+                <span class="pv-card__cat" id="pvCategory">Kategori</span>
+              </div>
+              <div class="pv-card__body">
+                <h3 class="pv-card__title" id="pvName">Nama Produk</h3>
+                <p class="pv-card__desc" id="pvDescription">Deskripsi singkat paket akan tampil di sini…</p>
+                <div class="pv-card__foot">
+                  <div class="pv-card__price">
+                    <span class="pv-card__price-label">Harga</span>
+                    <span class="pv-card__price-value" id="pvPrice">Rp0</span>
+                  </div>
+                  <span class="pv-card__cta" aria-hidden="true">
+                    Lihat Detail
+                    <span class="icon" data-icon="arrow-right"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p class="preview-stage__note">
+              <span class="icon" data-icon="info" aria-hidden="true"></span>
+              <span>Pratinjau mengikuti tampilan kartu di katalog publik. Perubahan baru tersimpan setelah tombol simpan ditekan.</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="dialog__foot">
+        <p class="dialog__foot-note" id="productDialogNote">Produk baru akan ditambahkan ke urutan teratas katalog.</p>
+        <div class="dialog__foot-actions">
+          <button class="btn btn--ghost" type="button" data-dialog-close>Batal</button>
+          <button class="btn btn--primary" id="productSaveBtn" type="submit">
+            <span class="icon" data-icon="check" aria-hidden="true"></span>
+            <span id="productSaveLabel">Simpan Produk</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ======================================================================
+       PRODUCT PREVIEW DIALOG
+       ====================================================================== -->
+  <dialog class="admin-dialog admin-dialog--xl preview-dialog" id="previewDialog" aria-labelledby="previewDialogTitle">
+    <div class="preview-modal__panel" id="previewModalPanel"></div>
+  </dialog>
+
+  <!-- ======================================================================
+       CONFIRM DIALOG
+       ====================================================================== -->
+  <dialog class="admin-dialog admin-dialog--sm confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText" data-tone="danger">
+    <div class="confirm">
+      <span class="confirm__icon" id="confirmIcon" aria-hidden="true"></span>
+      <h2 class="confirm__title" id="confirmTitle">Hapus produk?</h2>
+      <p class="confirm__text" id="confirmText"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost" type="button" data-confirm="cancel" id="confirmCancel">Batal</button>
+        <button class="btn btn--danger" type="button" data-confirm="ok" id="confirmOk">Hapus</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="../js/store.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</body>
+</html>

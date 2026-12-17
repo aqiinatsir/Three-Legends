@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Gambar produk belum tersedia">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1b1d26"/>
+      <stop offset="60%" stop-color="#0c0e14"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6d48d"/>
+      <stop offset="55%" stop-color="#d9a24a"/>
+      <stop offset="100%" stop-color="#8f6420"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="146" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="120" fill="none" stroke="#ffffff" stroke-opacity=".04" stroke-width="1" stroke-dasharray="4 8"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M200 78 306 134v132l-106 58-106-58V134Z" opacity=".85"/>
+    <path d="M200 108v168M166 128l-32 148M234 128l32 148" opacity=".6"/>
+    <path d="M142 182l58 62 58-62" opacity=".45"/>
+  </g>
+  <g fill="#e6b55c" opacity=".55">
+    <circle cx="200" cy="108" r="4"/>
+    <circle cx="134" cy="238" r="4"/>
+    <circle cx="266" cy="238" r="4"/>
+  </g>
+</svg>

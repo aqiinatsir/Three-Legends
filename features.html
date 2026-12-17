@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitur Server — Three Legend</title>
+  <meta name="description" content="Kenali fitur Three Legend: dunia terbuka, PvP faksi 50v50, Dungeon Sembilan Gerbang, Guild War, pasar pemain, dan Season III Eclipse Era.">
+  <meta name="theme-color" content="#07080b">
+  <meta property="og:title" content="Fitur Server — Three Legend">
+  <meta property="og:description" content="Dunia terbuka, PvP faksi, dungeon sembilan tingkat, guild war, dan musim yang terus berevolusi.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero.webp">
+  <link rel="icon" type="image/webp" href="assets/logo.png.webp">
+
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="features">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Three Legend — Beranda">
+        <span class="brand__mark">
+          <img src="assets/logo.png.webp" alt="" width="384" height="384">
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">THREE LEGEND</span>
+          <span class="brand__tag">Eclipse Era</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Buka menu navigasi">
+        <span class="icon nav-toggle__open" data-icon="menu" aria-hidden="true"></span>
+        <span class="icon nav-toggle__close" data-icon="close" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="index.html">Beranda</a></li>
+            <li><a class="nav-link is-active" href="features.html" aria-current="page">Fitur</a></li>
+            <li><a class="nav-link" href="p2w.html">P2W</a></li>
+            <li><a class="nav-link" href="team.html">Tim</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--primary btn--sm nav-cta" href="p2w.html#katalog">Jelajahi Katalog</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero__inner">
+        <span class="eyebrow">Fitur Server</span>
+        <h1 class="page-hero__title" id="page-title">Dibangun untuk <span class="text-gradient">Pertempuran yang Tak Terlupakan.</span></h1>
+        <p class="page-hero__lead">Setiap sistem di Three Legend saling terhubung: eksplorasi membuka sumber daya, sumber daya menguatkan guild, dan guild menentukan siapa yang menguasai takhta Eclipse.</p>
+        <div class="page-hero__actions">
+          <a class="btn btn--primary btn--lg" href="#musim">
+            Jelajahi Musim 3
+            <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="p2w.html#katalog">Lihat Katalog P2W</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILAR UTAMA -->
+    <section class="section section--tight" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__text">
+            <span class="eyebrow">Sistem Inti</span>
+            <h2 class="section-title" id="pillars-title">Enam pilar <span class="text-gradient">dunia Three Legend.</span></h2>
+            <p class="section-desc">Dari eksplorasi hingga perang wilayah, semuanya dirancang untuk satu tujuan: membuat setiap keputusan terasa berarti.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <div class="feature-card__icon">
+                <span class="icon" data-icon="globe" aria-hidden="true"></span>
+              </div>
+              <span class="feature-card__tag">Eksplorasi</span>
+            </div>
+            <h3 class="feature-card__title">Dunia Terbuka Eclipse</h3>
+            <p class="feature-card__desc">Lima wilayah yang saling terhubung — dari Menara Fajar hingga Lembah Kabut — dengan rahasia, kamp tersembunyi, dan jalur alternatif yang tak pernah ditandai di peta.</p>
+          </article>
+
+          <article class="feature-card feature-card--crimson" data-reveal style="--reveal-delay: 80ms">
+            <div class="feature-card__top">
+              <div class="feature-card__icon">
+                <span class="icon" data-icon="swords" aria-hidden="true"></span>
+              </div>
+              <span class="feature-card__tag">Konflik</span>
+            </div>
+            <h3 class="feature-card__title">PvP Faksi 50v50</h3>
+            <p class="feature-card__desc">Tiga faksi berebut obelisk di Arena Eclipse dalam pertempuran terbuka berskala besar. Setiap obelisk yang dikuasai mengubah medan dan membuka jalur serangan baru.</p>
+          </article>
+
+          <article class="feature-card feature-card--teal" data-reveal style="--reveal-delay: 160ms">
+            <div class="feature-card__top">
+              <div class="feature-card__icon">
+                <span class="icon" data-icon="layers" aria-hidden="true"></span>
+              </div>
+              <span class="feature-card__tag">PvE</span>
+            </div>
+            <h3 class="feature-card__title">Dungeon Sembilan Gerbang</h3>
+            <p class="feature-card__desc">Sembilan tingkat dungeon dengan mekanik yang berganti tiap tingkat, mulai dari teka-teki ruang hasta hingga pertarungan bos yang menuntut peran tiap faksi.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <div class="feature-card__icon">
+                <span class="icon" data-icon="crown" aria-hidden="true"></span>
+              </div>
+              <span class="feature-card__tag">Guild</span>
+            </div>
+            <h3 class="feature-card__title">Guild War &amp; Wilayah</h3>
+            <p class="feature-card__desc">Bangun benteng, klaim menara, dan kelola pajak wilayah. Guild yang menguasai wilayah strategis membuka buff global serta akses pasar eksklusif untuk seluruh anggotanya.</p>
+          </article>
+
+          <article class="feature-card" data-reveal style="--reveal-delay: 80ms">
+            <div class="feature-card__top">
+              <div class="feature-card__icon">
+                <span class="icon" data-icon="scale" aria-hidden="true"></span>
+              </div>
+              <span class="feature-card__tag">Ekonomi</span>
+            </div>
+            <h3 class="feature-card__title">Pasar Lelang Pemain</h3>
+            <p class="feature-card__desc">Jual material, relikui, dan hasil kerajinan melalui pasar lelang pemain. Harga terbentuk dari permintaan nyata, bukan dari toko otomatis yang serba ada.</p>
+          </article>
+
+          <article class="feature-card feature-card--teal" data-reveal style="--reveal-delay: 160ms">
+            <div class="feature-card__top">
+              <div class="feature-card__icon">
+                <span class="icon" data-icon="calendar" aria-hidden="true"></span>
+              </div>
+              <span class="feature-card__tag">Musiman</span>
+            </div>
+            <h3 class="feature-card__title">Musim &amp; Event Dinamis</h3>
+            <p class="feature-card__desc">Setiap musim menghadirkan peta baru, world boss, jalur progresi segar, dan hadiah kosmetik eksklusif. Tidak ada musim yang terasa sama.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE MUSIM -->
+    <section class="section season" id="musim" aria-labelledby="season-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__text">
+            <span class="eyebrow">Season III · Eclipse Era</span>
+            <h2 class="section-title" id="season-title">Empat fase. <span class="text-gradient">Satu takhta.</span></h2>
+            <p class="section-desc">Eclipse Era berjalan dalam empat fase yang saling memengaruhi. Kemenangan di satu fase memberi keuntungan nyata di fase berikutnya.</p>
+          </div>
+        </div>
+
+        <ol class="season-timeline">
+          <li class="phase" data-reveal>
+            <span class="phase__dot" aria-hidden="true"></span>
+            <div class="phase__card">
+              <p class="phase__meta"><span>Fase 01</span><span>Pekan 1–2</span></p>
+              <h3 class="phase__title">Fajar Terbelah</h3>
+              <p class="phase__desc">Peta Arena Eclipse dibuka. Pemain menyelesaikan prolog musim, memilih faksi, dan memperebutkan menara pertama di perbatasan.</p>
+            </div>
+          </li>
+          <li class="phase" data-reveal style="--reveal-delay: 90ms">
+            <span class="phase__dot" aria-hidden="true"></span>
+            <div class="phase__card">
+              <p class="phase__meta"><span>Fase 02</span><span>Pekan 3–5</span></p>
+              <h3 class="phase__title">Kabut Senja</h3>
+              <p class="phase__desc">Perang faksi meluas ke jalur pasokan. Guild dapat menyusup, memutus rute logistik, dan membuka pos terdepan di lembah berkabut.</p>
+            </div>
+          </li>
+          <li class="phase" data-reveal style="--reveal-delay: 180ms">
+            <span class="phase__dot" aria-hidden="true"></span>
+            <div class="phase__card">
+              <p class="phase__meta"><span>Fase 03</span><span>Pekan 6–8</span></p>
+              <h3 class="phase__title">Gerbang Arcana</h3>
+              <p class="phase__desc">Sembilan Gerbang terbuka penuh. World boss Naga Ember muncul bergiliran, dan relikui musim mulai dapat direbut.</p>
+            </div>
+          </li>
+          <li class="phase" data-reveal style="--reveal-delay: 270ms">
+            <span class="phase__dot" aria-hidden="true"></span>
+            <div class="phase__card">
+              <p class="phase__meta"><span>Fase 04</span><span>Pekan 9–10</span></p>
+              <h3 class="phase__title">Takhta Eclipse</h3>
+              <p class="phase__desc">Guild War final di ibu kota Arena. Guild pemenang menguasai Takhta Eclipse hingga musim berikutnya dimulai.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SOROTAN MUSIM 3 -->
+    <section class="section" aria-labelledby="highlights-title">
+      <div class="container">
+        <div class="highlights-split">
+          <div class="media-frame" data-reveal>
+            <img src="assets/images/hero.webp" alt="Tiga pejuang legendaris menghadap sitadel Eclipse di bawah gerhana emas" width="1792" height="1024" loading="lazy" decoding="async">
+            <div class="media-frame__chips">
+              <span class="media-chip"><span class="icon" data-icon="map" aria-hidden="true"></span>Arena Eclipse</span>
+              <span class="media-chip"><span class="icon" data-icon="star" aria-hidden="true"></span>Naga Ember</span>
+              <span class="media-chip"><span class="icon" data-icon="swords" aria-hidden="true"></span>Ranked 3v3</span>
+            </div>
+          </div>
+
+          <div data-reveal style="--reveal-delay: 100ms">
+            <span class="eyebrow">Sorotan Musim 3</span>
+            <h2 class="section-title section-title--sm" id="highlights-title">Yang baru di <span class="text-gradient">medan tempur.</span></h2>
+            <p class="section-desc">Empat tambahan besar yang mengubah cara kamu bermain, bertarung, dan membangun kekuatan guild.</p>
+
+            <ul class="highlight-list">
+              <li class="highlight-item">
+                <span class="highlight-item__icon"><span class="icon" data-icon="map" aria-hidden="true"></span></span>
+                <div>
+                  <h3 class="highlight-item__title">Peta Arena Eclipse</h3>
+                  <p class="highlight-item__desc">Tiga jalur utama, cuaca dinamis, dan menara obelisk yang bisa direbut untuk membuka rute serangan rahasia.</p>
+                </div>
+              </li>
+              <li class="highlight-item">
+                <span class="highlight-item__icon"><span class="icon" data-icon="star" aria-hidden="true"></span></span>
+                <div>
+                  <h3 class="highlight-item__title">World Boss: Naga Ember</h3>
+                  <p class="highlight-item__desc">Bos mingguan dengan mekanik multi-fase yang menuntut koordinasi hingga 20 pemain dari berbagai faksi.</p>
+                </div>
+              </li>
+              <li class="highlight-item">
+                <span class="highlight-item__icon"><span class="icon" data-icon="swords" aria-hidden="true"></span></span>
+                <div>
+                  <h3 class="highlight-item__title">Ranked Arena 3v3</h3>
+                  <p class="highlight-item__desc">Mode kompetitif dengan tier musiman, penempatan berbasis peran, dan hadiah kosmetik eksklusif di akhir musim.</p>
+                </div>
+              </li>
+              <li class="highlight-item">
+                <span class="highlight-item__icon"><span class="icon" data-icon="zap" aria-hidden="true"></span></span>
+                <div>
+                  <h3 class="highlight-item__title">Jalur Progresi Baru</h3>
+                  <p class="highlight-item__desc">Tree talenta bercabang dan sistem gelar yang mencatat pencapaian unikmu di seluruh semesta Eclipse Era.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="highlights-split__actions">
+              <a class="btn btn--primary" href="p2w.html#katalog">
+                Jelajahi Paket Musim Ini
+                <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERBANDINGAN FAKSI -->
+    <section class="section section--panel" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__text">
+            <span class="eyebrow">Bandingkan Faksi</span>
+            <h2 class="section-title" id="compare-title">Temukan gaya <span class="text-gradient">bertarungmu.</span></h2>
+            <p class="section-desc">Ketiga faksi seimbang dengan cara masing-masing. Geser tabel di layar kecil untuk melihat perbandingan lengkap.</p>
+          </div>
+        </div>
+
+        <div class="compare-wrap" data-reveal tabindex="0" role="region" aria-label="Tabel perbandingan faksi (dapat digeser horizontal)">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Aspek</th>
+                <th scope="col">
+                  <span class="compare-faction">
+                    <span class="compare-faction__name">Valeria</span>
+                    <span class="compare-faction__sub">Ksatria Fajar</span>
+                  </span>
+                </th>
+                <th scope="col">
+                  <span class="compare-faction compare-faction--crimson">
+                    <span class="compare-faction__name">Noctis</span>
+                    <span class="compare-faction__sub">Bayangan Senja</span>
+                  </span>
+                </th>
+                <th scope="col">
+                  <span class="compare-faction compare-faction--teal">
+                    <span class="compare-faction__name">Aether</span>
+                    <span class="compare-faction__sub">Penjaga Arcana</span>
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Gaya bertempur</th>
+                <td>Menahan garis depan dan memimpin serangan balik.</td>
+                <td>Menyerang cepat, menyusup, dan memutus formasi musuh.</td>
+                <td>Mengontrol medan dengan sihir area dan dukungan.</td>
+              </tr>
+              <tr>
+                <th scope="row">Kekuatan utama</th>
+                <td>Pertahanan tinggi, komando barisan, dan damage area jarak dekat.</td>
+                <td>Burst damage, mobilitas tinggi, dan pengurangan armor.</td>
+                <td>Sihir area, penyembuhan, dan buff kecepatan cast.</td>
+              </tr>
+              <tr>
+                <th scope="row">Peran di guild</th>
+                <td>Garda depan, pemimpin perang, dan penjaga benteng.</td>
+                <td>Intelijen, pemutus pasokan, dan pengintai wilayah.</td>
+                <td>Penjaga relikui, penyembuh, dan pengendali obelisk.</td>
+              </tr>
+              <tr>
+                <th scope="row">Senjata khas</th>
+                <td>Pedang fajar dan perisai menara.</td>
+                <td>Bilah kembar dan busur pendek.</td>
+                <td>Staf relikui dan orb arcana.</td>
+              </tr>
+              <tr>
+                <th scope="row">Warna identitas</th>
+                <td><span class="swatch">Emas Fajar</span></td>
+                <td><span class="swatch swatch--crimson">Merah Senja</span></td>
+                <td><span class="swatch swatch--teal">Biru Arcana</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-hint">Geser tabel ke samping untuk melihat semua faksi.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--tight" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <img class="cta-panel__bg" src="assets/images/products/ember-dragon.webp" alt="" width="760" height="760" loading="lazy" decoding="async">
+          <div class="cta-panel__content">
+            <span class="eyebrow">Mulai Perjalananmu</span>
+            <h2 class="cta-panel__title" id="cta-title">Siap Menulis Legenda Pertamamu?</h2>
+            <p class="cta-panel__text">Pilih faksi, siapkan perlengkapan, dan bergabunglah dengan ribuan petualang yang sudah menjaga obelisk di Eclipse Era.</p>
+            <div class="cta-panel__actions">
+              <a class="btn btn--primary btn--lg" href="p2w.html#katalog">
+                Jelajahi Katalog P2W
+                <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="team.html">Kenali Tim Inti</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="Three Legend — Beranda">
+            <span class="brand__mark">
+              <img src="assets/logo.png.webp" alt="" width="384" height="384" loading="lazy">
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">THREE LEGEND</span>
+              <span class="brand__tag">Eclipse Era</span>
+            </span>
+          </a>
+          <p>Dunia RPG faksi yang tumbuh dari setiap pilihanmu. Tiga faksi, satu takhta, dan cerita yang kamu tulis sendiri bersama guild.</p>
+          <div class="footer__tags">
+            <span class="footer__tag">HTML5</span>
+            <span class="footer__tag">CSS3</span>
+            <span class="footer__tag">Vanilla JS</span>
+            <span class="footer__tag">Tanpa Backend</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Jelajahi</h2>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="index.html">Beranda</a></li>
+            <li><a class="footer__link" href="features.html">Fitur Server</a></li>
+            <li><a class="footer__link" href="p2w.html">Katalog P2W</a></li>
+            <li><a class="footer__link" href="team.html">Tim Inti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Tentang Katalog</h2>
+          <p class="footer__note"><strong>Three Legend</strong> adalah situs statis. Katalog P2W disimpan di <strong>localStorage</strong> browser dan dikelola melalui dashboard admin lokal.</p>
+          <p class="footer__note">Perubahan katalog tidak otomatis tersinkron ke pengunjung lain. Gunakan fitur ekspor &amp; impor JSON untuk memindahkan data.</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Three Legend. Semua nama, dunia, dan karakter adalah bagian dari semesta Eclipse Era.</span>
+        <span>Dibangun dengan HTML, CSS &amp; JavaScript murni.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+</body>
+</html>
