@@ -1,6 +1,6 @@
 /* ==========================================================================
    THREE LEGEND — P2W catalog
-   Home showcase, catalog filters, product detail modal, clipboard summary.
+   Home showcase, catalog filters, product detail modal, direct WhatsApp checkout.
    ========================================================================== */
 
 (function () {
@@ -26,8 +26,12 @@
     return window.TLUI.icon(name, className);
   }
 
+  function store() {
+    return window.TLStore;
+  }
+
   function isPublic(product) {
-    var meta = window.TLStore.STATUS[product.status];
+    var meta = store().STATUS[product.status];
     return !!(meta && meta.publicVisible);
   }
 
@@ -36,13 +40,31 @@
   }
 
   function productImage(product) {
-    return window.TLStore.imageUrl(product);
+    return store().imageUrl(product);
   }
 
   function statusBadge(statusKey) {
-    var meta = window.TLStore.STATUS[statusKey];
+    var meta = store().STATUS[statusKey];
     if (!meta) return '';
     return '<span class="badge badge--' + meta.tone + '">' + esc(meta.label) + '</span>';
+  }
+
+  function buyUrl(product) {
+    var message =
+      'Halo Admin Three Legend, saya ingin membeli paket "' +
+      product.name +
+      '" (' +
+      window.TLUI.formatRupiah(product.price) +
+      ') dengan kode ' +
+      product.id +
+      '. Mohon info ketersediaan dan langkah pembayarannya.';
+    return store().whatsappUrl(message);
+  }
+
+  function restockUrl(product) {
+    return store().whatsappUrl(
+      'Halo Admin Three Legend, saya ingin menanyakan jadwal restock paket "' + product.name + '" (kode ' + product.id + ').'
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -50,37 +72,33 @@
      ------------------------------------------------------------------------ */
 
   function cardMarkup(product, index, mode) {
-    var meta = window.TLStore.STATUS[product.status];
+    var meta = store().STATUS[product.status];
     var soldout = !meta.orderable;
     var image = productImage(product);
     var name = esc(product.name);
     var classes = 'product-card' + (soldout ? ' product-card--soldout' : '');
+    var detailHref = 'p2w.html?produk=' + encodeURIComponent(product.id) + '#katalog';
     var mediaInner =
       '<img src="' + esc(image) + '" alt="' + name + '" width="760" height="760" loading="lazy" decoding="async">' +
       '<span class="product-card__shade" aria-hidden="true"></span>' +
       '<span class="product-card__status">' + statusBadge(product.status) + '</span>' +
       '<span class="product-card__cat">' + esc(product.category) + '</span>';
 
-    var media;
-    var cta;
-    if (mode === 'home') {
-      var href = 'p2w.html?produk=' + encodeURIComponent(product.id) + '#katalog';
-      media =
-        '<a class="product-card__media" href="' + esc(href) + '" aria-label="Lihat detail ' + name + '">' +
-        mediaInner +
-        '</a>';
-      cta =
-        '<a class="btn btn--soft btn--sm product-card__cta" href="' + esc(href) + '">Lihat Detail' + icon('arrow-right') + '</a>';
-    } else {
-      media =
-        '<button class="product-card__media" type="button" data-open-product="' + esc(product.id) + '" aria-label="Lihat detail ' + name + '">' +
-        mediaInner +
-        '</button>';
-      cta =
-        '<button class="btn btn--soft btn--sm product-card__cta" type="button" data-open-product="' + esc(product.id) + '">Lihat Detail' +
-        icon('arrow-right') +
-        '</button>';
-    }
+    var media =
+      mode === 'home'
+        ? '<a class="product-card__media" href="' + esc(detailHref) + '" aria-label="Lihat detail ' + name + '">' + mediaInner + '</a>'
+        : '<button class="product-card__media" type="button" data-open-product="' + esc(product.id) + '" aria-label="Lihat detail ' + name + '">' + mediaInner + '</button>';
+
+    var detailAction =
+      mode === 'home'
+        ? '<a class="btn btn--ghost btn--sm" href="' + esc(detailHref) + '">Detail</a>'
+        : '<button class="btn btn--ghost btn--sm" type="button" data-open-product="' + esc(product.id) + '">Detail</button>';
+
+    var buyAction = soldout
+      ? '<button class="btn btn--primary btn--sm" type="button" disabled>Stok Habis</button>'
+      : '<a class="btn btn--primary btn--sm" href="' + esc(buyUrl(product)) + '" target="_blank" rel="noopener" aria-label="Beli ' + name + ' via WhatsApp">' +
+        icon('whatsapp') +
+        'Beli</a>';
 
     return (
       '<article class="' + classes + '" style="--i:' + index + '">' +
@@ -90,20 +108,38 @@
       '<p class="product-card__desc">' + esc(product.description) + '</p>' +
       '<div class="product-card__foot">' +
       '<div class="price"><span class="price__label">Harga</span><span class="price__value">' + esc(window.TLUI.formatRupiah(product.price)) + '</span></div>' +
-      cta +
       '</div>' +
+      '<div class="product-card__actions">' + detailAction + buyAction + '</div>' +
       '</div>' +
       '</article>'
     );
   }
 
-  function emptyMarkup(title, text, actionLabel) {
+  function emptyCatalogMarkup() {
+    var contact = store().CONTACT;
+    var wa = store().whatsappUrl('Halo Admin Three Legend, saya ingin bertanya tentang paket P2W.');
     return (
       '<div class="empty-state">' +
-      '<span class="empty-state__icon">' + icon(actionLabel ? 'search' : 'box') + '</span>' +
-      '<h3 class="empty-state__title">' + esc(title) + '</h3>' +
-      '<p class="empty-state__text">' + esc(text) + '</p>' +
-      (actionLabel ? '<button class="btn btn--ghost btn--sm" type="button" data-reset-filters>' + esc(actionLabel) + '</button>' : '') +
+      '<span class="empty-state__icon">' + icon('box') + '</span>' +
+      '<h3 class="empty-state__title">Katalog P2W sedang disiapkan.</h3>' +
+      '<p class="empty-state__text">Admin belum menambahkan paket untuk ditampilkan. Hubungi admin resmi untuk menanyakan paket terbaru atau info rilis berikutnya.</p>' +
+      '<div class="empty-state__actions">' +
+      '<a class="btn btn--primary btn--sm" href="' + esc(wa) + '" target="_blank" rel="noopener">' + icon('whatsapp') + 'Tanya via WhatsApp</a>' +
+      '<a class="btn btn--ghost btn--sm" href="' + esc(contact.discord) + '" target="_blank" rel="noopener">' + icon('discord') + 'Gabung Discord</a>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function noMatchMarkup() {
+    return (
+      '<div class="empty-state">' +
+      '<span class="empty-state__icon">' + icon('search') + '</span>' +
+      '<h3 class="empty-state__title">Tidak ada paket yang cocok.</h3>' +
+      '<p class="empty-state__text">Coba kata kunci lain atau tampilkan semua kategori untuk melihat seluruh katalog.</p>' +
+      '<div class="empty-state__actions">' +
+      '<button class="btn btn--ghost btn--sm" type="button" data-reset-filters>Reset filter</button>' +
+      '</div>' +
       '</div>'
     );
   }
@@ -130,10 +166,7 @@
       .slice(0, 3);
 
     if (!list.length) {
-      homeGrid.innerHTML = emptyMarkup(
-        'Belum ada paket untuk ditampilkan.',
-        'Katalog di browser ini masih kosong. Produk yang ditambahkan lewat dashboard admin hanya tersimpan di browser yang sama.'
-      );
+      homeGrid.innerHTML = emptyCatalogMarkup();
       return;
     }
 
@@ -165,6 +198,13 @@
 
   function renderChips(list) {
     if (!els.chips) return;
+    if (!list.length) {
+      els.chips.innerHTML = '';
+      els.chips.hidden = true;
+      return;
+    }
+    els.chips.hidden = false;
+
     var cats = categoriesOf(list);
     var current = state.category;
     var stillExists = cats.some(function (cat) {
@@ -226,15 +266,16 @@
   function renderCatalog() {
     if (!els.grid) return;
     var list = visibleProducts();
+    var total = list.length;
 
+    if (els.toolbar) els.toolbar.hidden = total === 0;
     renderChips(list);
 
     var filtered = applyFilters(list);
-    var total = list.length;
 
     if (els.count) {
       if (!total) {
-        els.count.innerHTML = 'Belum ada paket di katalog';
+        els.count.textContent = 'Belum ada paket di katalog';
       } else if (!filtered.length) {
         els.count.innerHTML = 'Tidak ada paket yang cocok dari <strong>' + total + '</strong> paket';
       } else if (filtered.length === total) {
@@ -247,18 +288,7 @@
     if (!filtered.length) {
       els.grid.innerHTML = '';
       if (els.empty) {
-        if (!total) {
-          els.empty.innerHTML = emptyMarkup(
-            'Katalog masih kosong.',
-            'Belum ada produk yang ditampilkan di browser ini. Produk yang ditambahkan melalui dashboard admin hanya tersimpan di browser yang sama dan tidak tersinkron ke pengunjung lain.'
-          );
-        } else {
-          els.empty.innerHTML = emptyMarkup(
-            'Tidak ada paket yang cocok.',
-            'Coba kata kunci lain atau tampilkan semua kategori untuk melihat seluruh katalog.',
-            'Reset filter'
-          );
-        }
+        els.empty.innerHTML = total ? noMatchMarkup() : emptyCatalogMarkup();
       }
       return;
     }
@@ -272,14 +302,14 @@
   }
 
   function refresh() {
-    var result = window.TLStore.loadProducts();
+    var result = store().loadProducts();
     state.products = result.products;
     state.status = result.status;
 
     if (result.status === 'recovered') {
-      window.TLUI.toast('Data katalog lokal rusak dan telah dicadangkan otomatis. Katalog dikembalikan ke daftar bawaan.', 'danger');
+      window.TLUI.toast('Data katalog lokal rusak dan telah dicadangkan otomatis. Katalog dikembalikan ke daftar kosong.', 'danger');
     } else if (result.status === 'unavailable') {
-      window.TLUI.toast('Penyimpanan lokal tidak tersedia di browser ini. Menampilkan katalog bawaan.', 'info');
+      window.TLUI.toast('Penyimpanan lokal tidak tersedia di browser ini. Menampilkan katalog kosong.', 'info');
     }
 
     renderHome();
@@ -307,29 +337,36 @@
     var product = findProduct(id);
     if (!product || !isPublic(product)) return;
 
-    var meta = window.TLStore.STATUS[product.status];
+    var meta = store().STATUS[product.status];
     var orderable = meta.orderable;
     var image = productImage(product);
 
     var noteText = orderable
-      ? 'Tombol pesan menyalin ringkasan pesanan ke clipboard. Situs ini tidak memproses pembayaran otomatis — konfirmasi stok, pembayaran, dan pengiriman dilakukan manual oleh admin resmi.'
-      : 'Stok paket ini sedang habis, jadi ringkasan pesanan tidak dapat disalin. Hubungi admin resmi melalui kanal komunitas untuk informasi restock.';
+      ? 'Pembayaran dan pengiriman diproses manual oleh admin resmi melalui WhatsApp. Tombol beli akan membuka chat dengan pesan pesanan yang sudah terisi.'
+      : 'Stok paket ini sedang habis. Hubungi admin resmi melalui WhatsApp untuk menanyakan jadwal restock.';
 
-    var actions = orderable
-      ? '<button class="btn btn--primary btn--lg" type="button" data-order-product>' +
-        icon('copy') +
-        '<span data-order-label>Salin Ringkasan Pesanan</span>' +
-        '</button>'
-      : '<button class="btn btn--primary btn--lg" type="button" disabled>' +
-        icon('copy') +
-        '<span>Stok Habis</span>' +
+    var actions;
+    if (orderable) {
+      actions =
+        '<a class="btn btn--primary btn--lg" href="' + esc(buyUrl(product)) + '" target="_blank" rel="noopener">' +
+        icon('whatsapp') +
+        '<span>Beli via WhatsApp</span>' +
+        '</a>' +
+        '<button class="btn btn--ghost btn--lg" type="button" data-modal-close>' +
+        icon('close') +
+        'Tutup' +
         '</button>';
-
-    actions +=
-      '<button class="btn btn--ghost btn--lg" type="button" data-modal-close>' +
-      icon('close') +
-      'Tutup' +
-      '</button>';
+    } else {
+      actions =
+        '<button class="btn btn--primary btn--lg" type="button" disabled>' +
+        icon('close') +
+        '<span>Stok Habis</span>' +
+        '</button>' +
+        '<a class="btn btn--ghost btn--lg" href="' + esc(restockUrl(product)) + '" target="_blank" rel="noopener">' +
+        icon('whatsapp') +
+        'Tanya Restock' +
+        '</a>';
+    }
 
     els.panel.innerHTML =
       '<div class="product-modal__media">' +
@@ -339,7 +376,7 @@
       '<div class="product-modal__content">' +
       '<div class="product-modal__badges">' +
       statusBadge(product.status) +
-      '<span class="badge badge--plain badge--violet">' + esc(product.category) + '</span>' +
+      '<span class="badge badge--plain badge--muted">' + esc(product.category) + '</span>' +
       '</div>' +
       '<h2 class="product-modal__title" id="productModalTitle">' + esc(product.name) + '</h2>' +
       '<div class="product-modal__price">' +
@@ -387,47 +424,6 @@
     if (!product || !isPublic(product)) {
       closeModal();
     }
-  }
-
-  function orderSummary(product) {
-    var meta = window.TLStore.STATUS[product.status];
-    var lines = [
-      'PESANAN THREE LEGEND — ECLIPSE ERA',
-      '------------------------------------',
-      'Produk    : ' + product.name,
-      'Kategori  : ' + product.category,
-      'Harga     : ' + window.TLUI.formatRupiah(product.price),
-      'Status    : ' + meta.label,
-      'Kode      : ' + product.id,
-      '------------------------------------',
-      'Halo admin, saya ingin memesan paket di atas. Mohon konfirmasi stok dan langkah pembayarannya.',
-      '(Ringkasan dibuat dari katalog lokal situs Three Legend.)'
-    ];
-    return lines.join('\n');
-  }
-
-  function handleOrder(button) {
-    if (!activeProductId) return;
-    var product = findProduct(activeProductId);
-    if (!product) return;
-    var meta = window.TLStore.STATUS[product.status];
-    if (!meta || !meta.orderable) return;
-
-    var label = button.querySelector('[data-order-label]');
-    window.TLUI.copyText(orderSummary(product)).then(function (ok) {
-      if (ok) {
-        window.TLUI.toast('Ringkasan pesanan disalin ke clipboard.', 'success');
-        if (label) {
-          label.textContent = 'Tersalin!';
-          window.setTimeout(function () {
-            if (!label.isConnected) return;
-            label.textContent = 'Salin Ringkasan Pesanan';
-          }, 1800);
-        }
-      } else {
-        window.TLUI.toast('Gagal menyalin otomatis. Salin detail produk secara manual dari halaman ini.', 'danger');
-      }
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -489,12 +485,7 @@
       }
       var target = event.target;
       var closeBtn = target && target.closest ? target.closest('[data-modal-close]') : null;
-      if (closeBtn) {
-        closeModal();
-        return;
-      }
-      var orderBtn = target && target.closest ? target.closest('[data-order-product]') : null;
-      if (orderBtn) handleOrder(orderBtn);
+      if (closeBtn) closeModal();
     });
 
     els.modal.addEventListener('close', clearModal);
@@ -518,6 +509,7 @@
 
     els.search = document.getElementById('catalogSearch');
     els.sort = document.getElementById('catalogSort');
+    els.toolbar = document.getElementById('catalogToolbar');
     els.chips = document.getElementById('categoryChips');
     els.count = document.getElementById('catalogCount');
     els.grid = document.getElementById('catalogGrid');
@@ -533,7 +525,7 @@
     openFromQuery();
 
     window.addEventListener('storage', function (event) {
-      if (event.key === null || event.key === window.TLStore.KEYS.products) refresh();
+      if (event.key === null || event.key === store().KEYS.products) refresh();
     });
   }
 
