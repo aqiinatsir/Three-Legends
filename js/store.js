@@ -11,10 +11,22 @@
   var EXPORT_VERSION = 1;
 
   var KEYS = Object.freeze({
-    products: 'tl_products_v1',
+    products: 'tl_products_v2',
     auth: 'tl_admin_auth_v1',
     session: 'tl_admin_session_v1'
   });
+
+  var CONTACT = Object.freeze({
+    whatsapp: '628987786348',
+    whatsappDisplay: '+62 898-7786-348',
+    discord: 'https://discord.gg/pyRkECCBz'
+  });
+
+  function whatsappUrl(message) {
+    var url = 'https://wa.me/' + CONTACT.whatsapp;
+    if (message) url += '?text=' + encodeURIComponent(message);
+    return url;
+  }
 
   var STATUS = Object.freeze({
     active: Object.freeze({ label: 'Tersedia', tone: 'success', publicVisible: true, orderable: true }),
@@ -41,80 +53,8 @@
     storageEstimate: 5 * 1024 * 1024
   });
 
-  var DEFAULT_PRODUCTS = [
-    {
-      id: 'seed-blade-ascendant',
-      name: 'Blade Ascendant',
-      description: 'Pedang legenda bermata fajar dengan rune ember yang menyala. Termasuk effect trail eksklusif dan gelar "Fajar Pertama" untuk akunmu.',
-      price: 49000,
-      category: 'Senjata',
-      image: 'assets/images/products/blade-ascendant.webp',
-      imageSource: 'asset',
-      status: 'active',
-      createdAt: '2026-12-15T09:00:00.000Z',
-      updatedAt: '2026-12-15T09:00:00.000Z'
-    },
-    {
-      id: 'seed-arcane-sovereign',
-      name: 'Arcane Sovereign',
-      description: 'Relikui bola arcana yang menyimpan badai biru purba. Membuka akses skin staf kosmik, animasi cast khusus, dan satu slot skill pasif tambahan.',
-      price: 79000,
-      category: 'Sihir',
-      image: 'assets/images/products/arcane-sovereign.webp',
-      imageSource: 'asset',
-      status: 'active',
-      createdAt: '2026-12-14T09:00:00.000Z',
-      updatedAt: '2026-12-14T09:00:00.000Z'
-    },
-    {
-      id: 'seed-shadow-monarch',
-      name: 'Shadow Monarch',
-      description: 'Sepasang bilah obsidian untuk penjelajah senja. Dilengkapi jubah kabut ungu, emote bayangan, dan akses awal menuju dungeon Nocturne.',
-      price: 89000,
-      category: 'Bayangan',
-      image: 'assets/images/products/shadow-monarch.webp',
-      imageSource: 'asset',
-      status: 'limited',
-      createdAt: '2026-12-13T09:00:00.000Z',
-      updatedAt: '2026-12-13T09:00:00.000Z'
-    },
-    {
-      id: 'seed-peti-celestial',
-      name: 'Peti Celestial',
-      description: 'Peti langit berisi tumpukan koin ember, permata langka, dan satu kunci relikui musiman. Cocok untuk mempercepat perjalanan awal musimmu.',
-      price: 149000,
-      category: 'Bundle',
-      image: 'assets/images/products/peti-celestial.webp',
-      imageSource: 'asset',
-      status: 'active',
-      createdAt: '2026-12-12T09:00:00.000Z',
-      updatedAt: '2026-12-12T09:00:00.000Z'
-    },
-    {
-      id: 'seed-ember-dragon',
-      name: 'Ember Dragon',
-      description: 'Tunggangan naga obsidian dengan sayap membara. Terbang lebih cepat di seluruh realm dan tinggalkan jejak api di langit Eclipse.',
-      price: 129000,
-      category: 'Tunggangan',
-      image: 'assets/images/products/ember-dragon.webp',
-      imageSource: 'asset',
-      status: 'soldout',
-      createdAt: '2026-12-11T09:00:00.000Z',
-      updatedAt: '2026-12-11T09:00:00.000Z'
-    },
-    {
-      id: 'seed-trinitas-bundle',
-      name: 'Trinitas Bundle',
-      description: 'Paket lengkap tiga faksi: pedang fajar, bola arcana, dan bilah senja dalam satu mahkota Trinitas. Termasuk gelar "Tiga Takdir" dan bingkai profil animasi.',
-      price: 249000,
-      category: 'Bundle',
-      image: 'assets/images/products/trinitas-bundle.webp',
-      imageSource: 'asset',
-      status: 'limited',
-      createdAt: '2026-12-10T09:00:00.000Z',
-      updatedAt: '2026-12-10T09:00:00.000Z'
-    }
-  ];
+  // Catalog ships empty; admin fills products later.
+  var DEFAULT_PRODUCTS = [];
 
   var ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
   var ASSET_RE = /^\/?assets\/[A-Za-z0-9_\-/]+\.(?:png|jpe?g|webp|gif|svg|avif)$/i;
@@ -540,6 +480,8 @@
     EXPORT_TYPE: EXPORT_TYPE,
     EXPORT_VERSION: EXPORT_VERSION,
     KEYS: KEYS,
+    CONTACT: CONTACT,
+    whatsappUrl: whatsappUrl,
     STATUS: STATUS,
     STATUS_ORDER: STATUS_ORDER,
     LIMITS: LIMITS,
