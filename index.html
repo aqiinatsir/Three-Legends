@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Three Legend — Tiga Takdir. Satu Legenda.</title>
-  <meta name="description" content="Three Legend adalah dunia RPG faksi bergaya Eclipse Era. Pilih faksi, kuasai medan perang, dan jelajahi katalog paket P2W resmi.">
-  <meta name="theme-color" content="#07080b">
-  <meta property="og:title" content="Three Legend — Tiga Takdir. Satu Legenda.">
-  <meta property="og:description" content="Masuki Eclipse Era: PvP faksi 50v50, dungeon sembilan tingkat, guild war, dan katalog paket P2W pilihan.">
+  <title>Three Legend — Eclipse Era</title>
+  <meta name="description" content="Cahaya dan Kegelapan bertarung tanpa akhir di dunia Three Legend. Di atas keduanya, The Absolute mengubah delapan pejuang menjadi senjata hidup yang diperebutkan manusia.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:title" content="Three Legend — Eclipse Era">
+  <meta property="og:description" content="Cahaya dan Kegelapan bertarung tanpa akhir di dunia Three Legend. Di atas keduanya, The Absolute mengubah delapan pejuang menjadi senjata hidup yang diperebutkan manusia.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/images/hero.webp">
-  <link rel="icon" type="image/webp" href="assets/logo.png.jpeg">
+  <link rel="icon" type="image/webp" href="assets/logo.png.webp">
 
   <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high">
 
   <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/p2w.css">
-  <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/p2w.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
@@ -28,7 +28,7 @@
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Three Legend — Beranda">
         <span class="brand__mark">
-          <img src="assets/logo.png.jpeg" alt="" width="384" height="384">
+          <img src="assets/logo.png.webp" alt="" width="384" height="384">
         </span>
         <span class="brand__text">
           <span class="brand__name">THREE LEGEND</span>
@@ -44,13 +44,21 @@
       <div class="nav-menu" id="navMenu">
         <nav aria-label="Navigasi utama">
           <ul class="nav-links">
-            <li><a class="nav-link is-active" href="index.html" aria-current="page">Beranda</a></li>
-            <li><a class="nav-link" href="features.html">Fitur</a></li>
-            <li><a class="nav-link" href="p2w.html">P2W</a></li>
-            <li><a class="nav-link" href="team.html">Tim</a></li>
-          </ul>
+                        <li>
+              <a class="nav-link is-active" href="index.html" aria-current="page">Beranda</a>
+            </li>
+                        <li>
+              <a class="nav-link" href="features.html">Fitur</a>
+            </li>
+                        <li>
+              <a class="nav-link" href="p2w.html">P2W</a>
+            </li>
+                        <li>
+              <a class="nav-link" href="team.html">Tim</a>
+            </li>
+                      </ul>
         </nav>
-        <a class="btn btn--primary btn--sm nav-cta" href="p2w.html#katalog">Jelajahi Katalog</a>
+        <a class="btn btn--primary btn--sm nav-cta" href="p2w.html#katalog">Katalog P2W</a>
       </div>
     </div>
   </header>
@@ -58,280 +66,313 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__bg" src="assets/images/hero.webp" alt="" width="1792" height="1024" fetchpriority="high" decoding="async">
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <span class="hero__badge">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            Musim 3 · Eclipse Era
-          </span>
-          <h1 class="hero__title" id="hero-title">Tiga Takdir.<br><span class="text-gradient">Satu Legenda.</span></h1>
-          <p class="hero__lead">Masuki Eclipse Era — dunia terbuka tempat tiga faksi berebut takhta langit. Pilih jalanmu, bangun guild, dan tinggalkan nama yang dikenang sepanjang musim.</p>
+      <div class="container hero__grid">
+        <div class="hero__copy" data-reveal>
+          <span class="chapter">Eclipse Era — Kronik Pembuka</span>
+          <h1 class="hero__title" id="hero-title">Dua Kubu.<span>Satu Eclipse.</span></h1>
+          <p class="hero__lead">Cahaya dan Kegelapan bertarung karena sama-sama terobsesi pada dunia bernama Three Legend. Perang mereka sengit dan tak berujung — tak ada yang kalah, tak ada yang menang. Lalu The Absolute, pencipta dunia ini, mengubah mereka menjadi delapan senjata hidup agar manusia saling berebut dan melanjutkan konflik yang tak pernah selesai.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="p2w.html">
-              Jelajahi Katalog P2W
+            <a class="btn btn--primary btn--lg" href="features.html#kronik">
+              Baca Kronik Lengkap
               <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
             </a>
-            <a class="btn btn--ghost btn--lg" href="features.html">Kenali Fitur Server</a>
+            <a class="btn btn--ghost btn--lg" href="p2w.html#katalog">Lihat Katalog P2W</a>
           </div>
-          <ul class="hero__meta" aria-label="Sorotan singkat Three Legend">
-            <li><span class="hero__meta-dot hero__meta-dot--gold" aria-hidden="true"></span>3 Faksi Legendaris</li>
-            <li><span class="hero__meta-dot hero__meta-dot--crimson" aria-hidden="true"></span>PvP Faksi 50v50</li>
-            <li><span class="hero__meta-dot hero__meta-dot--teal" aria-hidden="true"></span>Dungeon 9 Tingkat</li>
-          </ul>
+          <dl class="hero__meta">
+            <div>
+              <dt>2</dt>
+              <dd>Kubu Besar</dd>
+            </div>
+            <div>
+              <dt>8</dt>
+              <dd>Senjata Hidup</dd>
+            </div>
+            <div>
+              <dt>1</dt>
+              <dd>The Absolute</dd>
+            </div>
+          </dl>
         </div>
 
-        <aside class="hero__card" aria-label="Sorotan musim ketiga">
-          <div class="hero__card-top">
-            <span class="hero__card-label">Season III</span>
-            <span class="badge badge--warning">Eclipse Era</span>
+        <div class="hero__figure" data-reveal style="--reveal-delay: 120ms">
+          <figure class="hero__frame">
+            <img src="assets/images/hero.webp" alt="Suasana dunia Three Legend di bawah gerhana emas" width="1792" height="1024" fetchpriority="high" decoding="async">
+            <figcaption class="hero__caption">Eclipse Era — Dunia yang memperebutkan senjatanya sendiri</figcaption>
+          </figure>
+          <div class="hero__note">
+            <span class="eclipse" aria-hidden="true"></span>
+            <div>
+              <strong>The Absolute</strong>
+              <p>Pencipta dunia Three Legend. Ia mengubah delapan pejuang terkuat menjadi senjata hidup yang sampai kini diburu manusia.</p>
+            </div>
           </div>
-          <h2 class="hero__card-title">Matahari padam, takhta menyala.</h2>
-          <p class="hero__card-text">World boss baru, peta Arena Eclipse, dan jalur progresi segar menantimu di musim terbesar Three Legend.</p>
-          <a class="hero__card-link" href="features.html#musim">
-            Sorotan musim
-            <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
-          </a>
-        </aside>
+        </div>
       </div>
-      <div class="hero__fade" aria-hidden="true"></div>
     </section>
 
-    <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <div class="ticker__group">
-          <span class="ticker__item">PvP Faksi 50v50 <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Dungeon 9 Tingkat <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">World Boss: Naga Ember <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Guild War Wilayah <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Arena Ranked 3v3 <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Pasar Lelang Pemain <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Event Musiman <span class="ticker__star">✦</span></span>
-        </div>
-        <div class="ticker__group">
-          <span class="ticker__item">PvP Faksi 50v50 <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Dungeon 9 Tingkat <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">World Boss: Naga Ember <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Guild War Wilayah <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Arena Ranked 3v3 <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Pasar Lelang Pemain <span class="ticker__star">✦</span></span>
-          <span class="ticker__item">Event Musiman <span class="ticker__star">✦</span></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- FAKSI -->
-    <section class="section factions" id="faksi" aria-labelledby="faksi-title">
+    <!-- THE ABSOLUTE -->
+    <section class="section section--tight" aria-labelledby="absolute-title">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-head__text">
-            <span class="eyebrow">Tiga Faksi</span>
-            <h2 class="section-title" id="faksi-title">Pilih Jalanmu,<br><span class="text-gradient">Ukir Namamu.</span></h2>
-            <p class="section-desc">Tidak ada faksi yang lemah — hanya cara bertarung yang berbeda. Temukan gaya yang paling cocok denganmu, lalu kuasai medan perang dengan caramu sendiri.</p>
-          </div>
-        </div>
-
-        <div class="faction-grid">
-          <article class="faction-card faction-card--gold" data-reveal>
-            <span class="faction-card__num" aria-hidden="true">I</span>
-            <div class="faction-card__icon">
-              <span class="icon" data-icon="shield" aria-hidden="true"></span>
-            </div>
-            <p class="faction-card__kicker">Faksi Pertama</p>
-            <h3 class="faction-card__title">Valeria</h3>
-            <p class="faction-card__sub">Ksatria Fajar</p>
-            <p class="faction-card__desc">Penjaga gerbang fajar yang bersumpah melindungi yang lemah. Di garis depan, tembok hidup dari Valeria menentukan siapa yang bertahan di medan perang.</p>
-            <ul class="faction-card__tags" aria-label="Karakteristik Valeria">
-              <li>Benteng</li>
-              <li>Komando</li>
-              <li>Pedang Fajar</li>
+        <div class="absolute" data-reveal>
+          <div class="absolute__seal" aria-hidden="true"></div>
+          <div>
+            <span class="chapter">Di Atas Segalanya</span>
+            <h2 class="absolute__title" id="absolute-title">Di atas Cahaya dan Kegelapan, berdiri <em>The Absolute</em>.</h2>
+            <p class="absolute__text">The Absolute adalah pencipta dunia Three Legend. Ketika perang dua kubu tak kunjung usai, ia tidak berpihak dan tidak menghentikannya. Ia justru mengubah para pejuang itu menjadi delapan senjata hidup, lalu melemparkannya ke tangan manusia — supaya perlombaan dan pertempuran tak pernah padam.</p>
+            <ul class="absolute__facts">
+              <li>Pencipta dunia Three Legend</li>
+              <li>Tak berpihak ke kubu mana pun</li>
+              <li>Mengubah delapan pejuang menjadi senjata</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUA KUBU -->
+    <section class="section section--panel" id="kubu" aria-labelledby="camps-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__text">
+            <span class="chapter">Dua Kubu</span>
+            <h2 class="section-title" id="camps-title">Cahaya dan Kegelapan, terobsesi pada dunia yang sama.</h2>
+            <p class="section-desc">Delapan nama. Empat berdiri di sisi Cahaya, empat di sisi Kegelapan. Mereka berperang bukan untuk menghancurkan dunia Three Legend, melainkan untuk memilikinya.</p>
+          </div>
+        </div>
+
+        <div class="camps__board">
+          <article class="camp camp--light" data-reveal>
+            <div class="camp__head">
+              <span class="camp__sigil" aria-hidden="true"><span class="icon" data-icon="sun"></span></span>
+              <div>
+                <p class="camp__label">Kubu Pertama</p>
+                <h3 class="camp__name">Cahaya</h3>
+              </div>
+            </div>
+            <p class="camp__desc">Kubu yang percaya bahwa dunia Three Legend harus dijaga dan dikuasai dalam terang. Mereka bertempur dengan keyakinan bahwa hanya Cahaya yang layak memegang takhta dunia ini.</p>
+            <ol class="camp__list">
+              <li class="weapon">
+                <span class="weapon__index">01</span>
+                <div>
+                  <h4 class="weapon__name">Isaac</h4>
+                  <p class="weapon__epithet">Bilah fajar yang tidak pernah padam.</p>
+                </div>
+              </li>
+              <li class="weapon">
+                <span class="weapon__index">02</span>
+                <div>
+                  <h4 class="weapon__name">Eleshgal</h4>
+                  <p class="weapon__epithet">Perisai terang yang selalu berdiri paling depan.</p>
+                </div>
+              </li>
+              <li class="weapon">
+                <span class="weapon__index">03</span>
+                <div>
+                  <h4 class="weapon__name">Icarus</h4>
+                  <p class="weapon__epithet">Sayap surya yang memburu dari langit.</p>
+                </div>
+              </li>
+              <li class="weapon">
+                <span class="weapon__index">04</span>
+                <div>
+                  <h4 class="weapon__name">Raphael</h4>
+                  <p class="weapon__epithet">Sumpah penyembuh yang tidak pernah retak.</p>
+                </div>
+              </li>
+            </ol>
           </article>
 
-          <article class="faction-card faction-card--crimson" data-reveal style="--reveal-delay: 100ms">
-            <span class="faction-card__num" aria-hidden="true">II</span>
-            <div class="faction-card__icon">
-              <span class="icon" data-icon="moon" aria-hidden="true"></span>
-            </div>
-            <p class="faction-card__kicker">Faksi Kedua</p>
-            <h3 class="faction-card__title">Noctis</h3>
-            <p class="faction-card__sub">Bayangan Senja</p>
-            <p class="faction-card__desc">Pemburu sunyi dari lembah berkabut. Mereka menyerang dari sudut yang tak terduga, memutus rantai pasokan, dan mengubah kegelapan menjadi senjata.</p>
-            <ul class="faction-card__tags" aria-label="Karakteristik Noctis">
-              <li>Bilah Kembar</li>
-              <li>Serangan Cepat</li>
-              <li>Intelijen</li>
-            </ul>
-          </article>
+          <div class="camps__divider" aria-hidden="true">
+            <span></span>
+            <strong>Perang Abadi</strong>
+            <span></span>
+          </div>
 
-          <article class="faction-card faction-card--teal" data-reveal style="--reveal-delay: 200ms">
-            <span class="faction-card__num" aria-hidden="true">III</span>
-            <div class="faction-card__icon">
-              <span class="icon" data-icon="sparkles" aria-hidden="true"></span>
+          <article class="camp camp--dark" data-reveal style="--reveal-delay: 100ms">
+            <div class="camp__head">
+              <span class="camp__sigil" aria-hidden="true"><span class="icon" data-icon="moon"></span></span>
+              <div>
+                <p class="camp__label">Kubu Kedua</p>
+                <h3 class="camp__name">Kegelapan</h3>
+              </div>
             </div>
-            <p class="faction-card__kicker">Faksi Ketiga</p>
-            <h3 class="faction-card__title">Aether</h3>
-            <p class="faction-card__sub">Penjaga Arcana</p>
-            <p class="faction-card__desc">Cendekiawan relikui langit yang membaca aliran mana seperti peta. Satu badai mereka mampu membalikkan pertempuran atau menghidupkan kembali barisan sekutu.</p>
-            <ul class="faction-card__tags" aria-label="Karakteristik Aether">
-              <li>Sihir Badai</li>
-              <li>Relikui</li>
-              <li>Penyembuh</li>
-            </ul>
+            <p class="camp__desc">Kubu yang menganggap dunia Three Legend adalah takhta yang harus direbut, bukan dijaga. Mereka tidak gentar pada perang panjang, sebab malam selalu punya cara untuk menunggu.</p>
+            <ol class="camp__list">
+              <li class="weapon">
+                <span class="weapon__index">01</span>
+                <div>
+                  <h4 class="weapon__name">Belial</h4>
+                  <p class="weapon__epithet">Mahkota duri yang menolak tunduk.</p>
+                </div>
+              </li>
+              <li class="weapon">
+                <span class="weapon__index">02</span>
+                <div>
+                  <h4 class="weapon__name">Asmodeus</h4>
+                  <p class="weapon__epithet">Api bayangan yang membakar tanpa suara.</p>
+                </div>
+              </li>
+              <li class="weapon">
+                <span class="weapon__index">03</span>
+                <div>
+                  <h4 class="weapon__name">Zeruel</h4>
+                  <p class="weapon__epithet">Tangan badai dari dasar jurang gelap.</p>
+                </div>
+              </li>
+              <li class="weapon">
+                <span class="weapon__index">04</span>
+                <div>
+                  <h4 class="weapon__name">Elliot</h4>
+                  <p class="weapon__epithet">Pisau senja yang tidak pernah meleset.</p>
+                </div>
+              </li>
+            </ol>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- BENTO KEUNGGULAN -->
-    <section class="section section--panel" aria-labelledby="edge-title">
+    <!-- KRONIK SINGKAT -->
+    <section class="section" aria-labelledby="chronicle-title">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-head__text">
-            <span class="eyebrow">Keunggulan Server</span>
-            <h2 class="section-title" id="edge-title">Bukan sekadar server.<br>Ini <span class="text-gradient">medan legenda.</span></h2>
-            <p class="section-desc">Setiap sistem dirancang agar pertempuran terasa berarti, persiapan menentukan hasil, dan setiap musim membawa alasan baru untuk kembali.</p>
+        <div class="split-head" data-reveal>
+          <div>
+            <span class="chapter">Kronik Singkat</span>
+            <h2 class="section-title" id="chronicle-title">Empat babak yang membentuk Eclipse Era.</h2>
           </div>
-          <a class="section-link" href="features.html">
-            Semua fitur
-            <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
-          </a>
-        </div>
-
-        <div class="bento">
-          <article class="bento__item bento__item--arena" data-reveal>
-            <div class="bento__icon">
-              <span class="icon" data-icon="globe" aria-hidden="true"></span>
-            </div>
-            <h3 class="bento__title">Dunia yang Terus Berubah</h3>
-            <p class="bento__desc">Peta Arena Eclipse hadir dengan rute baru, cuaca dinamis, dan world boss yang mengubah medan tempur setiap pekan. Tidak ada dua pertempuran yang sama.</p>
-            <span class="bento__kicker">Peta baru · Musim 3</span>
-            <div class="arena-visual" aria-hidden="true">
-              <span class="arena-visual__ring arena-visual__ring--1"></span>
-              <span class="arena-visual__ring arena-visual__ring--2"></span>
-              <span class="arena-visual__ring arena-visual__ring--3"></span>
-              <span class="arena-visual__dot arena-visual__dot--1"></span>
-              <span class="arena-visual__dot arena-visual__dot--2"></span>
-              <span class="arena-visual__dot arena-visual__dot--3"></span>
-            </div>
-          </article>
-
-          <article class="bento__item bento__item--pvp" data-reveal style="--reveal-delay: 80ms">
-            <div class="bento__icon">
-              <span class="icon" data-icon="swords" aria-hidden="true"></span>
-            </div>
-            <div class="pvp-visual" aria-hidden="true">
-              <span class="pvp-visual__num">50</span><span class="pvp-visual__vs">vs</span><span class="pvp-visual__num">50</span>
-            </div>
-            <h3 class="bento__title">Perang Faksi Tanpa Henti</h3>
-            <p class="bento__desc">Tiga faksi bentrok memperebutkan obelisk di Arena Eclipse. Koordinasi regu lebih berharga daripada sekadar angka serangan.</p>
-          </article>
-
-          <article class="bento__item bento__item--dungeon" data-reveal>
-            <div class="bento__icon">
-              <span class="icon" data-icon="layers" aria-hidden="true"></span>
-            </div>
-            <h3 class="bento__title">Dungeon 9 Tingkat</h3>
-            <p class="bento__desc">Turuni Sembilan Gerbang, dari ruang bawah tanah hingga puncak Eclipse, dengan mekanik baru dan hadiah yang meningkat setiap tingkat.</p>
-            <div class="dungeon-visual" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </article>
-
-          <article class="bento__item bento__item--guild" data-reveal style="--reveal-delay: 80ms">
-            <div class="bento__icon">
-              <span class="icon" data-icon="crown" aria-hidden="true"></span>
-            </div>
-            <h3 class="bento__title">Guild War &amp; Wilayah</h3>
-            <p class="bento__desc">Klaim menara, atur pajak wilayah, dan bangun benteng guild di peta dunia. Wilayah yang dikuasai membuka buff serta akses pasar eksklusif.</p>
-            <div class="territory" aria-hidden="true">
-              <span class="is-gold"></span><span class="is-gold"></span><span></span><span class="is-crimson"></span><span class="is-crimson"></span><span></span>
-              <span class="is-gold"></span><span class="is-gold"></span><span class="is-teal"></span><span class="is-crimson"></span><span></span><span></span>
-              <span></span><span class="is-teal"></span><span class="is-teal"></span><span class="is-teal"></span><span class="is-gold"></span><span></span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- P2W PREVIEW -->
-    <section class="section store-preview" aria-labelledby="store-title">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-head__text">
-            <span class="eyebrow">Katalog P2W</span>
-            <h2 class="section-title" id="store-title">Arsenal untuk <span class="text-gradient">Melesat Lebih Cepat.</span></h2>
-            <p class="section-desc">Paket pilihan yang dikurasi admin untuk mempercepat progresimu. Katalog di bawah dibaca langsung dari penyimpanan lokal browser ini.</p>
-          </div>
-          <a class="section-link" href="p2w.html#katalog">
-            Lihat semua paket
-            <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
-          </a>
-        </div>
-
-        <div class="product-grid" id="homeProducts" aria-live="polite" data-reveal></div>
-        <noscript>
-          <p class="section-desc">Aktifkan JavaScript untuk menampilkan katalog produk.</p>
-        </noscript>
-
-        <ul class="store-trust" data-reveal>
-          <li><span class="icon" data-icon="database" aria-hidden="true"></span>Katalog dikelola lokal di browser</li>
-          <li><span class="icon" data-icon="copy" aria-hidden="true"></span>Ringkasan pesanan disalin otomatis</li>
-          <li><span class="icon" data-icon="info" aria-hidden="true"></span>Tanpa transaksi otomatis di situs</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- CARA ORDER -->
-    <section class="section" aria-labelledby="steps-title">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-head__text">
-            <span class="eyebrow">Cara Order</span>
-            <h2 class="section-title" id="steps-title">Tiga langkah, <span class="text-gradient">langsung ke inti.</span></h2>
-            <p class="section-desc">Tidak ada checkout otomatis di situs statis ini. Semua pesanan dikonfirmasi manual oleh admin resmi Three Legend.</p>
+          <div class="split-head__aside">
+            <p class="section-desc">Dari lahirnya dua kubu hingga dunia yang berebut senjata hidup — inilah urutan peristiwa yang membentuk semesta Three Legend.</p>
+            <a class="section-link" href="features.html#kronik">
+              Baca kronik lengkap
+              <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+            </a>
           </div>
         </div>
 
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__num" aria-hidden="true">01</span>
-            <span class="step__icon" aria-hidden="true"><span class="icon" data-icon="box"></span></span>
-            <h3 class="step__title">Pilih paket di katalog</h3>
-            <p class="step__desc">Buka halaman P2W, saring berdasarkan kategori, lalu periksa detail dan status ketersediaan paket yang kamu incar.</p>
+        <ol class="ledger" data-reveal>
+          <li class="ledger__row">
+            <span class="ledger__num">01</span>
+            <div>
+              <h3 class="ledger__title">Dua Kubu Terbentuk</h3>
+              <p class="ledger__desc">Cahaya dan Kegelapan lahir sebagai dua kutub kekuatan di dunia Three Legend: satu ingin menjaga terang, satu ingin merangkul gelap.</p>
+            </div>
+            <span class="ledger__tag">Awal</span>
           </li>
-          <li class="step" data-reveal style="--reveal-delay: 100ms">
-            <span class="step__num" aria-hidden="true">02</span>
-            <span class="step__icon" aria-hidden="true"><span class="icon" data-icon="copy"></span></span>
-            <h3 class="step__title">Salin ringkasan pesanan</h3>
-            <p class="step__desc">Klik Salin Ringkasan Pesanan. Nama paket, kategori, harga, dan ID produk akan tersalin otomatis ke clipboard.</p>
+          <li class="ledger__row">
+            <span class="ledger__num">02</span>
+            <div>
+              <h3 class="ledger__title">Perang Tanpa Kemenangan</h3>
+              <p class="ledger__desc">Keduanya terobsesi pada dunia yang sama lalu berperang sengit. Tak ada yang menang, tak ada yang kalah — hanya luka dan dendam yang diwariskan turun-temurun.</p>
+            </div>
+            <span class="ledger__tag">Perang</span>
           </li>
-          <li class="step" data-reveal style="--reveal-delay: 200ms">
-            <span class="step__num" aria-hidden="true">03</span>
-            <span class="step__icon" aria-hidden="true"><span class="icon" data-icon="shield"></span></span>
-            <h3 class="step__title">Konfirmasi ke admin resmi</h3>
-            <p class="step__desc">Kirim ringkasan tersebut melalui kanal komunitas resmi Three Legend. Admin akan memverifikasi stok dan memandu pembayaran.</p>
+          <li class="ledger__row">
+            <span class="ledger__num">03</span>
+            <div>
+              <h3 class="ledger__title">Tangan The Absolute</h3>
+              <p class="ledger__desc">Alih-alih menghentikan perang, The Absolute mengubah delapan pejuang terkuat dari kedua kubu menjadi senjata hidup, lalu menyebarkannya ke seluruh penjuru dunia.</p>
+            </div>
+            <span class="ledger__tag">Tangan Ilahi</span>
+          </li>
+          <li class="ledger__row">
+            <span class="ledger__num">04</span>
+            <div>
+              <h3 class="ledger__title">Dunia yang Berebut Senjata</h3>
+              <p class="ledger__desc">Manusia di dunia Three Legend berlomba memperebutkan senjata-senjata itu. Setiap pemilik baru menyalakan kembali konflik Cahaya dan Kegelapan, dan perang pun berlanjut tanpa akhir.</p>
+            </div>
+            <span class="ledger__tag">Era Eclipse</span>
           </li>
         </ol>
       </div>
     </section>
 
+    <!-- CARA MEMPEROLEH -->
+    <section class="section section--panel" id="cara" aria-labelledby="order-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__text">
+            <span class="chapter">Cara Memperoleh</span>
+            <h2 class="section-title" id="order-title">Paket P2W diproses manual, langsung ke WhatsApp.</h2>
+            <p class="section-desc">Tidak ada pembayaran otomatis di situs ini. Setiap pembelian paket P2W diarahkan langsung ke admin resmi Three Legend melalui WhatsApp.</p>
+          </div>
+        </div>
+
+        <ol class="order-grid" data-reveal>
+          <li class="order-step">
+            <span class="order-step__num" aria-hidden="true">01</span>
+            <h3 class="order-step__title">Pilih Paket</h3>
+            <p class="order-step__text">Buka katalog dan tentukan paket yang kamu inginkan. Tekan detail untuk membaca isi paket sebelum memutuskan.</p>
+          </li>
+          <li class="order-step">
+            <span class="order-step__num" aria-hidden="true">02</span>
+            <h3 class="order-step__title">Tekan Beli</h3>
+            <p class="order-step__text">Tombol beli langsung membuka chat WhatsApp ke admin resmi, lengkap dengan pesan pesanan yang sudah terisi.</p>
+          </li>
+          <li class="order-step">
+            <span class="order-step__num" aria-hidden="true">03</span>
+            <h3 class="order-step__title">Admin Memproses</h3>
+            <p class="order-step__text">Admin mengonfirmasi stok, langkah pembayaran, dan pengiriman paket. Semua transaksi ditangani langsung oleh admin resmi.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- KATALOG PREVIEW -->
+    <section class="section" aria-labelledby="store-title">
+      <div class="container">
+        <div class="store-preview__head" data-reveal>
+          <div>
+            <span class="chapter">Katalog P2W</span>
+            <h2 class="section-title" id="store-title">Paket pilihan di katalog P2W.</h2>
+          </div>
+          <a class="section-link" href="p2w.html#katalog">
+            Buka katalog lengkap
+            <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="product-grid" id="homeProducts">
+          <div class="empty-state">
+            <span class="empty-state__icon"><span class="icon" data-icon="box" aria-hidden="true"></span></span>
+            <h3 class="empty-state__title">Katalog P2W sedang disiapkan.</h3>
+            <p class="empty-state__text">Admin belum menambahkan paket untuk ditampilkan. Hubungi admin resmi untuk menanyakan paket terbaru atau info rilis berikutnya.</p>
+            <div class="empty-state__actions">
+              <a class="btn btn--primary btn--sm" href="https://wa.me/628987786348?text=Halo%20Admin%20Three%20Legend%2C%20saya%20ingin%20bertanya%20tentang%20paket%20P2W." target="_blank" rel="noopener">
+                <span class="icon" data-icon="whatsapp" aria-hidden="true"></span>
+                Tanya via WhatsApp
+              </a>
+              <a class="btn btn--ghost btn--sm" href="https://discord.gg/pyRkECCBz" target="_blank" rel="noopener">
+                <span class="icon" data-icon="discord" aria-hidden="true"></span>
+                Gabung Discord
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="store-preview__foot">
+          <span>Pembelian paket P2W diproses manual oleh admin resmi melalui WhatsApp.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
-    <section class="home-cta" aria-labelledby="cta-title">
+    <section class="section section--tight" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta-panel" data-reveal>
-          <img class="cta-panel__bg" src="assets/images/products/trinitas-bundle.webp" alt="" width="760" height="760" loading="lazy" decoding="async">
+          <img class="cta-panel__bg" src="assets/images/hero.webp" alt="" width="1792" height="1024" loading="lazy" decoding="async">
           <div class="cta-panel__content">
-            <span class="eyebrow">Giliranmu Bertarung</span>
-            <h2 class="cta-panel__title" id="cta-title">Takhta Eclipse Menanti Namamu.</h2>
-            <p class="cta-panel__text">Pilih faksi, susun strategi, dan jadikan musim ini kisah yang diceritakan ulang oleh guild lain.</p>
+            <span class="chapter">Bergabung</span>
+            <h2 class="cta-panel__title" id="cta-title">Ambil bagianmu di bawah Eclipse.</h2>
+            <p class="cta-panel__text">Pilih kubu, kejar senjata hidup, atau saksikan dunia Three Legend bergolak dari barisan terdepan. Legenda ini tidak menunggu siapa pun.</p>
             <div class="cta-panel__actions">
-              <a class="btn btn--primary btn--lg" href="p2w.html">
-                Jelajahi Katalog P2W
-                <span class="icon" data-icon="arrow-right" aria-hidden="true"></span>
+              <a class="btn btn--primary btn--lg" href="https://wa.me/628987786348?text=Halo%20Admin%20Three%20Legend%2C%20saya%20ingin%20bertanya%20tentang%20dunia%20Three%20Legend." target="_blank" rel="noopener">
+                <span class="icon" data-icon="whatsapp" aria-hidden="true"></span>
+                Hubungi Admin
               </a>
-              <a class="btn btn--ghost btn--lg" href="features.html#musim">Baca Fitur Musim</a>
+              <a class="btn btn--ghost btn--lg" href="https://discord.gg/pyRkECCBz" target="_blank" rel="noopener">
+                <span class="icon" data-icon="discord" aria-hidden="true"></span>
+                Gabung Discord
+              </a>
             </div>
           </div>
         </div>
@@ -352,44 +393,51 @@
               <span class="brand__tag">Eclipse Era</span>
             </span>
           </a>
-          <p>Dunia RPG faksi yang tumbuh dari setiap pilihanmu. Tiga faksi, satu takhta, dan cerita yang kamu tulis sendiri bersama guild.</p>
-          <div class="footer__tags">
-            <span class="footer__tag">HTML5</span>
-            <span class="footer__tag">CSS3</span>
-            <span class="footer__tag">Vanilla JS</span>
-            <span class="footer__tag">Tanpa Backend</span>
-          </div>
+          <p>Dunia tempat Cahaya dan Kegelapan bertarung tanpa akhir, dan delapan senjata hidup menjadi rebutan manusia di bawah bayang-bayang The Absolute.</p>
         </div>
 
         <div>
           <h2 class="footer__heading">Jelajahi</h2>
           <ul class="footer__links">
             <li><a class="footer__link" href="index.html">Beranda</a></li>
-            <li><a class="footer__link" href="features.html">Fitur Server</a></li>
+            <li><a class="footer__link" href="features.html">Fitur &amp; Kronik</a></li>
             <li><a class="footer__link" href="p2w.html">Katalog P2W</a></li>
             <li><a class="footer__link" href="team.html">Tim Inti</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="footer__heading">Tentang Katalog</h2>
-          <p class="footer__note"><strong>Three Legend</strong> adalah situs statis. Katalog P2W disimpan di <strong>localStorage</strong> browser dan dikelola melalui dashboard admin lokal.</p>
-          <p class="footer__note">Perubahan katalog tidak otomatis tersinkron ke pengunjung lain. Gunakan fitur ekspor &amp; impor JSON untuk memindahkan data.</p>
+          <h2 class="footer__heading">Komunitas</h2>
+          <ul class="footer__links footer__links--contact">
+            <li>
+              <a class="footer__link" href="https://wa.me/628987786348?text=Halo%20Admin%20Three%20Legend%2C%20saya%20ingin%20bertanya%20tentang%20Three%20Legend." target="_blank" rel="noopener">
+                <span class="icon" data-icon="whatsapp" aria-hidden="true"></span>
+                <span>WhatsApp Admin<small>+62 898-7786-348</small></span>
+              </a>
+            </li>
+            <li>
+              <a class="footer__link" href="https://discord.gg/pyRkECCBz" target="_blank" rel="noopener">
+                <span class="icon" data-icon="discord" aria-hidden="true"></span>
+                <span>Discord Three Legend<small>Gabung komunitas</small></span>
+              </a>
+            </li>
+          </ul>
+          <p class="footer__note">Pembelian paket P2W diproses manual oleh admin resmi melalui WhatsApp.</p>
         </div>
       </div>
 
       <div class="footer__bottom">
         <span>© <span data-year>2026</span> Three Legend. Semua nama, dunia, dan karakter adalah bagian dari semesta Eclipse Era.</span>
-        <span>Dibangun dengan HTML, CSS &amp; JavaScript murni.</span>
+        <span>Cahaya · Kegelapan · The Absolute</span>
       </div>
     </div>
   </footer>
 
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="false"></div>
 
-  <script src="js/store.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/navigation.js" defer></script>
-  <script src="js/p2w.js" defer></script>
-</body>
+    <script src="js/store.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/p2w.js" defer></script>
+  </body>
 </html>
