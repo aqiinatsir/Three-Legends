@@ -6,8 +6,8 @@
   <title>Dashboard Admin — Three Legend</title>
   <meta name="description" content="Dashboard admin lokal Three Legend untuk mengelola katalog P2W di localStorage: tambah, edit, hapus, impor, dan ekspor JSON.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#07080b">
-  <link rel="icon" type="image/webp" href="../assets/logo.png.jpeg">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" type="image/webp" href="../assets/logo.png.webp">
 
   <link rel="preload" href="../assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
 
     <div class="auth__shell">
       <aside class="auth__intro">
-        <a class="brand auth__brand" href="admin/admin.html" aria-label="Three Legend — Beranda">
+        <a class="brand auth__brand" href="../index.html" aria-label="Three Legend — Beranda">
           <span class="brand__mark">
-            <img src="assets/logo.png.jpeg" alt="" width="384" height="384">
+            <img src="../assets/logo.png.webp" alt="" width="384" height="384">
           </span>
           <span class="brand__text">
             <span class="brand__name">THREE LEGEND</span>
@@ -492,7 +492,7 @@
               </button>
               <button class="btn btn--danger btn--sm" id="resetDefaultsBtn" type="button" data-action="reset-defaults">
                 <span class="icon" data-icon="refresh" aria-hidden="true"></span>
-                <span>Pulihkan Katalog Bawaan</span>
+                <span>Kosongkan Katalog</span>
               </button>
             </div>
 
@@ -517,7 +517,7 @@
             <article class="guide-card guide-card--highlight">
               <span class="guide-card__icon"><span class="icon" data-icon="info" aria-hidden="true"></span></span>
               <h3 class="guide-card__title">Data ini lokal untuk browser ini</h3>
-              <p>Produk disimpan di <strong>localStorage</strong> memakai kunci <code>tl_products_v1</code>. Perubahan di dashboard hanya terlihat di browser dan perangkat yang sama — pengunjung lain tidak menerima perubahan secara otomatis karena situs ini tidak memiliki backend.</p>
+              <p>Produk disimpan di <strong>localStorage</strong> memakai kunci <code>tl_products_v2</code>. Perubahan di dashboard hanya terlihat di browser dan perangkat yang sama — pengunjung lain tidak menerima perubahan secara otomatis karena situs ini tidak memiliki backend.</p>
               <p>Untuk memakai katalog yang sama di browser lain, ekspor file JSON lalu impor di browser tujuan. Untuk mengubah katalog bawaan yang dilihat pengunjung baru, sunting <code>DEFAULT_PRODUCTS</code> di <code>js/store.js</code> sebelum situs di-deploy.</p>
             </article>
 
@@ -552,7 +552,7 @@
             <article class="guide-card guide-card--highlight">
               <span class="guide-card__icon"><span class="icon" data-icon="alert" aria-hidden="true"></span></span>
               <h3 class="guide-card__title">Jika data localStorage rusak</h3>
-              <p>Saat dashboard atau katalog membuka data yang tidak bisa di-parse atau tidak lolos validasi, salinan mentahnya dicadangkan otomatis ke kunci <code>tl_products_v1_backup_&lt;waktu&gt;</code>, lalu katalog dikembalikan ke produk bawaan.</p>
+              <p>Saat dashboard atau katalog membuka data yang tidak bisa di-parse atau tidak lolos validasi, salinan mentahnya dicadangkan otomatis ke kunci <code>tl_products_v2_backup_&lt;waktu&gt;</code>, lalu katalog dikembalikan ke kondisi kosong.</p>
               <p>Cadangan bisa dilihat dan dihapus di panel <button class="link-btn" type="button" data-panel-target="transfer">Impor &amp; Ekspor</button>. Setelah memulihkan, impor kembali file JSON terakhir yang kamu miliki bila perlu.</p>
             </article>
 
