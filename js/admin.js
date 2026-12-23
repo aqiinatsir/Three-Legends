@@ -1061,7 +1061,7 @@
     if (result.status === 'ok') {
       UI.toast('Data dimuat ulang dari localStorage (' + state.products.length + ' produk).', 'info');
     } else if (result.status === 'seeded') {
-      UI.toast('Katalog bawaan dimuat ulang.', 'info');
+      UI.toast('Katalog kosong dimuat ulang.', 'info');
     }
   }
 
@@ -1069,10 +1069,10 @@
     if (!ensureWritable()) return;
     var fallbackCount = Store.getDefaults().length;
     askConfirm({
-      title: 'Pulihkan katalog bawaan?',
+      title: 'Kosongkan katalog?',
       text:
-        'Seluruh produk di localStorage browser ini akan diganti dengan ' + fallbackCount + ' produk bawaan Three Legend. Perubahan yang belum diekspor akan hilang.',
-      confirmLabel: 'Pulihkan Bawaan',
+        'Seluruh produk di localStorage browser ini akan dihapus dan katalog dikembalikan ke kondisi kosong (' + fallbackCount + ' produk bawaan). Perubahan yang belum diekspor akan hilang.',
+      confirmLabel: 'Kosongkan',
       tone: 'danger',
       icon: 'refresh'
     }).then(function (ok) {
@@ -1085,7 +1085,7 @@
         commitProducts(saved);
         UI.toast('Katalog dikembalikan ke ' + saved.length + ' produk bawaan.', 'success');
       } catch (err) {
-        UI.toast(err && err.message ? err.message : 'Gagal memulihkan katalog bawaan.', 'danger');
+        UI.toast(err && err.message ? err.message : 'Gagal mengosongkan katalog.', 'danger');
       }
     });
   }
